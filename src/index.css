@@ -601,6 +601,26 @@ textarea {
   }
 }
 
+@media (max-width: 767px) {
+  html,
+  body {
+    font-size: 14px !important;
+  }
+
+  header div:first-child {
+    height: 56px !important;
+  }
+
+  header button {
+    min-height: 40px !important;
+    height: 40px !important;
+  }
+
+  header h1 {
+    font-size: 15.5px !important;
+  }
+}
+
 @media (min-width: 481px) and (max-width: 639px) {
   html,
   body {
@@ -687,16 +707,38 @@ textarea {
 
 /* Compact Student Chatbot Window & Keyboard-Open Layout */
 [data-chatbot-window] {
-  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-  height: min(520px, calc(var(--vvh, 100dvh) * 0.6));
-  max-height: calc(var(--vvh, 100dvh) - 96px);
+  position: fixed;
+  top: calc(var(--vv-top, 0px) + 72px);
+  left: 8px;
+  right: 8px;
+  bottom: auto;
+  height: min(520px, calc(var(--vvh, 100dvh) - 72px - 16px));
+  max-height: calc(var(--vvh, 100dvh) - 88px);
+}
+
+@media (min-width: 640px) {
+  [data-chatbot-window] {
+    position: fixed;
+    top: calc(var(--vv-top, 0px) + 72px);
+    left: auto !important;
+    right: auto !important;
+    width: 380px;
+  }
+  [dir="rtl"] [data-chatbot-window] {
+    left: 24px !important;
+    right: auto !important;
+  }
+  [dir="ltr"] [data-chatbot-window] {
+    right: 24px !important;
+    left: auto !important;
+  }
 }
 
 html.keyboard-open [data-chatbot-window] {
-  top: calc(var(--vv-top, 0px) + 8px);
+  top: calc(var(--vv-top, 0px) + 72px);
   bottom: auto;
-  height: calc(var(--vvh, 100dvh) - 16px);
-  max-height: calc(var(--vvh, 100dvh) - 16px);
+  height: calc(var(--vvh, 100dvh) - 80px);
+  max-height: calc(var(--vvh, 100dvh) - 80px);
 }
 
 html.keyboard-open [data-chatbot-suggestions] {

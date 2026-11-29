@@ -215,7 +215,7 @@ export const StudentChatbot: React.FC = React.memo(() => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={closeChat}
-              className="fixed inset-x-0 top-[var(--vv-top,0px)] h-[var(--vvh,100dvh)] z-[var(--z-chat)] bg-[var(--backdrop)] backdrop-blur-sm"
+              className="fixed inset-0 z-[var(--z-chat)] bg-[var(--backdrop)] backdrop-blur-sm"
             />
 
             <motion.div
@@ -223,14 +223,12 @@ export const StudentChatbot: React.FC = React.memo(() => {
               aria-modal="true"
               aria-label={t('chatbotTitle')}
               data-chatbot-window
-              initial={{ opacity: 0, scale: 0.95, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 16 }}
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
               onClick={(e) => e.stopPropagation()}
-              className={`fixed z-[var(--z-chat)] inset-x-[8px] sm:inset-x-auto ${
-                isFa ? 'sm:left-6' : 'sm:right-6'
-              } w-auto sm:w-[380px] max-w-[calc(100vw-16px)] bg-[var(--chat-window-bg)] border border-[var(--chat-window-border)] rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col text-[var(--text)] font-['Vazirmatn',sans-serif]`}
+              className="fixed z-[var(--z-chat)] bg-[var(--chat-window-bg)] border border-[var(--chat-window-border)] rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col text-[var(--text)] font-['Vazirmatn',sans-serif]"
               dir={isFa ? 'rtl' : 'ltr'}
             >
               {/* Top Decorative Bar */}
