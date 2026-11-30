@@ -42,15 +42,15 @@ export const UserAvatar: React.FC<UserAvatarProps> = React.memo(({
   // Compute size-specific styles
   const sizeMap = {
     xs: {
-      box: 'w-[30px] h-[30px] min-w-[30px] min-h-[30px] sm:w-7 sm:h-7 sm:min-w-[28px] sm:min-h-[28px]',
+      box: 'w-[var(--avatar-size)] h-[var(--avatar-size)] min-w-[var(--avatar-size)] min-h-[var(--avatar-size)]',
       text: 'text-xs',
-      icon: 'w-3.5 h-3.5',
+      icon: 'w-4 h-4',
       uploadBtn: 'w-4 h-4 -bottom-1 -left-1 p-0.5',
       uploadIcon: 'w-2.5 h-2.5',
       status: 'w-2 h-2 -bottom-0.5 -right-0.5',
     },
     sm: {
-      box: 'w-[36px] h-[36px] sm:w-9 sm:h-9 min-w-[36px] min-h-[36px]',
+      box: 'w-9 h-9 min-w-[36px] min-h-[36px]',
       text: 'text-xs sm:text-sm',
       icon: 'w-4 h-4',
       uploadBtn: 'w-5 h-5 -bottom-1 -left-1 p-1',
@@ -58,7 +58,7 @@ export const UserAvatar: React.FC<UserAvatarProps> = React.memo(({
       status: 'w-2.5 h-2.5 -bottom-0.5 -right-0.5',
     },
     md: {
-      box: 'w-[38px] h-[38px] sm:w-11 sm:h-11 min-w-[38px] min-h-[38px]',
+      box: 'w-10 h-10 sm:w-11 sm:h-11 min-w-[40px] min-h-[40px]',
       text: 'text-sm sm:text-base',
       icon: 'w-5 h-5',
       uploadBtn: 'w-6 h-6 -bottom-1 -left-1 p-1',
@@ -66,20 +66,20 @@ export const UserAvatar: React.FC<UserAvatarProps> = React.memo(({
       status: 'w-3 h-3 -bottom-0.5 -right-0.5',
     },
     lg: {
-      box: 'w-[42px] h-[42px] sm:w-16 sm:h-16 min-w-[42px] min-h-[42px] sm:min-w-[64px] sm:min-h-[64px]',
-      text: 'text-base sm:text-2xl',
-      icon: 'w-5 h-5 sm:w-8 sm:h-8',
-      uploadBtn: 'w-5 h-5 sm:w-7 sm:h-7 -bottom-1 -left-1 sm:-bottom-1.5 sm:-left-1.5 p-1 sm:p-1.5',
-      uploadIcon: 'w-3 h-3 sm:w-4 sm:h-4',
-      status: 'w-3 h-3 sm:w-4 sm:h-4 -bottom-0.5 -right-0.5',
+      box: 'w-11 h-11 sm:w-14 sm:h-14 min-w-[44px] min-h-[44px] sm:min-w-[56px] sm:min-h-[56px]',
+      text: 'text-base sm:text-xl',
+      icon: 'w-5 h-5 sm:w-7 sm:h-7',
+      uploadBtn: 'w-5 h-5 sm:w-6 sm:h-6 -bottom-1 -left-1 p-1',
+      uploadIcon: 'w-3 h-3 sm:w-3.5 sm:h-3.5',
+      status: 'w-3 h-3 sm:w-3.5 sm:h-3.5 -bottom-0.5 -right-0.5',
     },
     xl: {
-      box: 'w-20 h-20 sm:w-24 sm:h-24 min-w-[80px] min-h-[80px]',
-      text: 'text-2xl sm:text-3xl',
-      icon: 'w-10 h-10',
-      uploadBtn: 'w-8 h-8 -bottom-2 -left-2 p-2',
-      uploadIcon: 'w-4 h-4',
-      status: 'w-5 h-5 -bottom-1 -right-1',
+      box: 'w-16 h-16 sm:w-20 sm:h-20 min-w-[64px] min-h-[64px]',
+      text: 'text-xl sm:text-2xl',
+      icon: 'w-8 h-8',
+      uploadBtn: 'w-7 h-7 -bottom-1.5 -left-1.5 p-1.5',
+      uploadIcon: 'w-3.5 h-3.5',
+      status: 'w-4 h-4 -bottom-1 -right-1',
     },
   };
 

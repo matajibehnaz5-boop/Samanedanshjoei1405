@@ -77,8 +77,8 @@ const DashboardContent: React.FC = React.memo(() => {
         <HeaderBar />
 
         {/* Main Body with clean vertically centered layout */}
-        <main className={`flex-1 flex flex-col justify-start sm:justify-center items-center ${
-          isCompactFrame ? 'p-[12px]' : 'px-3 sm:px-6 pt-[12vh] sm:pt-4 pb-2 sm:pb-3'
+        <main className={`flex-1 flex flex-col justify-start sm:justify-center items-center w-full mx-auto ${
+          isCompactFrame ? 'p-[12px]' : 'max-w-[1100px] px-3 sm:px-5 pt-[10vh] sm:pt-4 pb-2 sm:pb-3'
         }`}>
           {/* Main Dashboard Card (Optional / Empty) */}
           <MainDashboardCard />

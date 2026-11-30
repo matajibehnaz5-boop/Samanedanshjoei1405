@@ -280,10 +280,10 @@ export const HeaderBar: React.FC = React.memo(() => {
 
   return (
     <header className="w-full bg-[image:var(--header-bg)] border-b border-[var(--header-border)] shadow-[var(--header-shadow)] relative z-[var(--z-header)]">
-      <div className={`${isCompactFrame ? 'mobile-frame-width mobile-frame-shell px-[12px] py-[6px] min-h-[56px]' : 'max-w-full px-[6px] sm:px-8 h-[52px] sm:h-15'} mx-auto flex items-center justify-between gap-[4px] sm:gap-2.5 text-[var(--text)] relative transition-all duration-300`}>
+      <div className={`${isCompactFrame ? 'mobile-frame-width mobile-frame-shell px-[12px] h-[48px] max-h-[48px]' : 'max-w-[1100px] px-3 sm:px-5 h-[48px] max-h-[48px] sm:h-[52px] sm:max-h-[52px]'} mx-auto flex items-center justify-between gap-1.5 sm:gap-2.5 text-[var(--text)] relative transition-all duration-300`}>
         
-        {/* Right Side (RTL Start): Hamburger Menu Button (☰) + Title + Status Dot */}
-        <div className="flex items-center gap-[4px] sm:gap-2.5 flex-1 min-w-0">
+        {/* Start Side: Hamburger Menu Button (☰) + Title + Status Dot */}
+        <div className="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0">
           {/* Menu Button (☰) */}
           <motion.button
             whileHover={{ scale: 1.05 }}
@@ -291,9 +291,9 @@ export const HeaderBar: React.FC = React.memo(() => {
             onClick={openMenu}
             aria-label={t('topMenu')}
             title={t('topMenu')}
-            className="w-[32px] h-[32px] sm:w-8 sm:h-8 rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center justify-center transition-all cursor-pointer shadow-sm group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center justify-center transition-all cursor-pointer shadow-sm group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            <Menu className="w-4 h-4 text-[var(--text)] stroke-[2.2] group-hover:text-[var(--menu-icon-alt)] transition-colors" />
+            <Menu className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--text)] stroke-[2] group-hover:text-[var(--menu-icon-alt)] transition-colors" />
           </motion.button>
 
           {/* Title & Active Status Indicator Dot */}
@@ -306,47 +306,54 @@ export const HeaderBar: React.FC = React.memo(() => {
                 window.dispatchEvent(new CustomEvent('admin-overview-refresh'));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="flex items-center gap-[4px] sm:gap-2 flex-1 min-w-0 text-right cursor-pointer hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg transition-opacity"
-              dir="rtl"
-              title="صفحه اصلی مدیریت"
+              className="flex items-center gap-[6px] min-w-0 max-w-full min-h-[36px] text-start cursor-pointer hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg transition-opacity"
+              dir={language === 'fa' ? 'rtl' : 'ltr'}
+              title={language === 'fa' ? 'صفحه اصلی مدیریت' : 'Admin Home'}
             >
-              <h1 className="text-[15px] sm:text-base font-bold text-[var(--text)] whitespace-normal leading-[1.3] flex-1 min-w-0">
+              <h1 className={`${isCompactFrame ? 'text-[14px]' : 'text-[14px] sm:text-[15px]'} font-bold text-[var(--text)] whitespace-nowrap truncate leading-none`}>
                 {language === 'fa' ? 'سامانه مدیریت دانشجویی' : 'Student Management System'}
               </h1>
               {settings.showOnlineStatus && (
-                <span className="relative flex h-1.5 w-1.5 sm:h-2.5 sm:w-2.5 shrink-0" title={language === 'fa' ? 'سامانه آنلاین' : 'System Online'}>
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 [transform:translateZ(0)]" />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 sm:h-2.5 sm:w-2.5 bg-emerald-500 shadow-[0_0_8px_#10B981]" />
-                </span>
+                <span
+                  role="status"
+                  aria-label={language === 'fa' ? 'آنلاین' : 'Online'}
+                  title={language === 'fa' ? 'سامانه آنلاین' : 'System Online'}
+                  className="header-status-dot"
+                />
               )}
             </button>
           ) : (
-            <div className="flex items-center gap-[4px] sm:gap-2 flex-1 min-w-0" dir="rtl">
-              <h1 className="text-[15px] sm:text-base font-bold text-[var(--text)] whitespace-normal leading-[1.3] flex-1 min-w-0">
+            <div
+              className="flex items-center gap-[6px] min-w-0 max-w-full"
+              dir={language === 'fa' ? 'rtl' : 'ltr'}
+            >
+              <h1 className={`${isCompactFrame ? 'text-[14px]' : 'text-[14px] sm:text-[15px]'} font-bold text-[var(--text)] whitespace-nowrap truncate leading-none`}>
                 {language === 'fa' ? 'سامانه مدیریت دانشجویی' : 'Student Management System'}
               </h1>
               {settings.showOnlineStatus && (
-                <span className="relative flex h-1.5 w-1.5 sm:h-2.5 sm:w-2.5 shrink-0" title={language === 'fa' ? 'سامانه آنلاین' : 'System Online'}>
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 [transform:translateZ(0)]" />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 sm:h-2.5 sm:w-2.5 bg-emerald-500 shadow-[0_0_8px_#10B981]" />
-                </span>
+                <span
+                  role="status"
+                  aria-label={language === 'fa' ? 'آنلاین' : 'Online'}
+                  title={language === 'fa' ? 'سامانه آنلاین' : 'System Online'}
+                  className="header-status-dot"
+                />
               )}
             </div>
           )}
         </div>
 
-        {/* Left Side (RTL End): User Avatar, Notification Bell (🔔), Language Switcher (FA/EN) */}
-        <div className="flex items-center gap-[4px] sm:gap-2 shrink-0" dir="ltr">
-          {/* User Avatar Button (hidden on mobile < 640px) */}
+        {/* End Side: User Avatar, Notification Bell (🔔), Language Switcher (FA/EN) */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0" dir="ltr">
+          {/* User Avatar Button (hidden on mobile < 640px & compact frame) */}
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setActiveModal('profile')}
             aria-label={language === 'fa' ? 'مشخصات فردی' : 'User Profile'}
             title={language === 'fa' ? 'مشخصات فردی' : 'User Profile'}
-            className="hidden sm:flex min-w-0 min-h-0 items-center justify-center cursor-pointer transition-transform shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className={`${isCompactFrame ? 'hidden' : 'hidden sm:flex'} min-w-[36px] min-h-[36px] items-center justify-center cursor-pointer transition-transform shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`}
           >
-            <UserAvatar size="xs" showStatus={isLoggedIn && settings.showOnlineStatus} />
+            <UserAvatar size="xs" />
           </motion.button>
 
           {/* Notification Bell Button (🔔) */}
@@ -357,11 +364,11 @@ export const HeaderBar: React.FC = React.memo(() => {
             onClick={isAdminUser ? handleToggleAdminNotifs : () => setActiveModal('notifications')}
             aria-label={language === 'fa' ? 'اعلانات' : 'Notifications'}
             title={language === 'fa' ? 'اعلانات و پیام‌ها' : 'Notifications'}
-            className="w-[30px] h-[30px] sm:w-8 sm:h-8 rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center justify-center transition-all cursor-pointer shadow-sm group shrink-0 relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center justify-center transition-all cursor-pointer shadow-sm group shrink-0 relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            <Bell className="w-[16px] h-[16px] sm:w-4 sm:h-4 text-[var(--text)] stroke-[2] group-hover:text-[var(--menu-icon-alt)] transition-colors" />
+            <Bell className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--text)] stroke-[2] group-hover:text-[var(--menu-icon-alt)] transition-colors" />
             {displayedBellCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 flex min-w-[14px] h-3.5 sm:min-w-[15px] sm:h-3.5 px-0.5 items-center justify-center rounded-full bg-[var(--menu-badge-bg)] text-[8px] sm:text-[9px] font-extrabold text-[var(--menu-badge-text)] ring-1 sm:ring-2 ring-[var(--header-ring)]">
+              <span className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 flex min-w-[16px] h-4 px-1 items-center justify-center rounded-full bg-[var(--menu-badge-bg)] text-[10px] font-extrabold text-[var(--menu-badge-text)] ring-1 sm:ring-2 ring-[var(--header-ring)]">
                 {displayedBellCount > 99 ? '99+' : displayedBellCount}
               </span>
             )}
@@ -373,11 +380,11 @@ export const HeaderBar: React.FC = React.memo(() => {
             whileTap={{ scale: 0.95 }}
             onClick={toggleLanguage}
             title={language === 'fa' ? 'Switch to English' : 'تغییر به فارسی'}
-            className="h-[30px] sm:h-7 px-1.5 sm:px-2 rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center gap-1 text-[10.5px] sm:text-[11px] font-bold transition-all cursor-pointer shadow-sm text-[var(--text)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="min-w-[36px] min-h-[36px] h-9 px-2 rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center gap-1 text-[12px] font-bold transition-all cursor-pointer shadow-sm text-[var(--text)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            <Globe className="hidden sm:block w-3 h-3 text-[var(--menu-icon-alt)] shrink-0" />
+            <Globe className={`${isCompactFrame ? 'hidden' : 'hidden sm:block'} w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--menu-icon-alt)] shrink-0`} />
             <span className={language === 'fa' ? 'text-[var(--header-lang-active)] font-extrabold' : 'text-[var(--header-lang-inactive)]'}>FA</span>
-            <span className="text-[var(--header-lang-sep)] text-[9px]">/</span>
+            <span className="text-[var(--header-lang-sep)] text-[11px]">/</span>
             <span className={language === 'en' ? 'text-[var(--header-lang-active)] font-extrabold' : 'text-[var(--header-lang-inactive)]'}>EN</span>
           </motion.button>
         </div>
@@ -868,7 +875,7 @@ export const HeaderBar: React.FC = React.memo(() => {
                           }`}
                         >
                           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-                            <UserAvatar size="sm" showStatus={settings.showOnlineStatus} />
+                            <UserAvatar size="sm" />
                             <div className="flex flex-col text-right min-w-0 flex-1">
                               <span className="text-xs sm:text-sm font-bold leading-snug break-words">
                                 {studentProfile.name || 'کاربر'}

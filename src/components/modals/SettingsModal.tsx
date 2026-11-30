@@ -160,75 +160,75 @@ export const SettingsModal: React.FC = () => {
           initial={{ opacity: 0, y: 100 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 100 }}
-          className="w-full max-w-lg bg-[var(--surface)] border border-[var(--border-strong)] rounded-[28px] shadow-[var(--card-shadow)] text-[var(--text-strong)] flex flex-col max-h-[calc(var(--vvh,100dvh)-16px)] max-w-[calc(100vw-16px)] overflow-hidden"
+          className="w-full max-w-[420px] bg-[var(--surface)] border border-[var(--border-strong)] rounded-[14px] shadow-[var(--card-shadow)] text-[var(--text-strong)] flex flex-col max-h-[calc(var(--vvh,100dvh)-16px)] max-w-[calc(100vw-16px)] overflow-hidden"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-4 pt-4 pb-3 sm:px-6 sm:pt-6 sm:pb-4 border-b border-[var(--border)] shrink-0">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-[var(--surface-2)] text-[var(--text-strong)] rounded-xl border border-[var(--border)]">
-                <Settings className="w-6 h-6" />
+          <div className="flex items-center justify-between p-[14px] border-b border-[var(--border)] shrink-0">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 bg-[var(--surface-2)] text-[var(--text-strong)] rounded-xl border border-[var(--border)] flex items-center justify-center shrink-0">
+                <Settings className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-[var(--text)]">تنظیمات سامانه</h2>
-                <p className="text-xs text-[var(--text-2)]">سفارشی‌سازی رابط کاربری و اعلان‌ها</p>
+                <h2 className="text-[15px] font-bold text-[var(--text)]">تنظیمات سامانه</h2>
+                <p className="text-[12px] text-[var(--text-2)]">سفارشی‌سازی رابط کاربری و اعلان‌ها</p>
               </div>
             </div>
             <button
               type="button"
               onClick={handleCloseWithoutSave}
               aria-label="بستن"
-              className="p-2 rounded-full hover:bg-[var(--surface-hover)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
+              className="w-9 h-9 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full hover:bg-[var(--surface-hover)] text-[var(--text-muted)] hover:text-[var(--text)] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-6 sm:py-5 space-y-4">
+          <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-[14px] space-y-[8px]">
             {/* 1. Suggestion Banner */}
-            <div className="p-3.5 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex items-center gap-3 text-amber-200/90 shadow-sm">
-              <div className="p-2 bg-amber-500/20 text-amber-400 rounded-xl shrink-0">
+            <div className="p-[10px] bg-amber-500/10 border border-amber-500/30 rounded-[14px] flex items-center gap-2.5 text-amber-200/90 shadow-sm">
+              <div className="p-1.5 bg-amber-500/20 text-amber-400 rounded-xl shrink-0">
                 <Lightbulb className="w-5 h-5" />
               </div>
-              <p className="text-xs sm:text-sm font-medium leading-relaxed">
+              <p className="text-[12px] font-medium leading-relaxed">
                 با تغییر هر گزینه پیش‌نمایش زنده روی سامانه اعمال می‌شود؛ برای ثبت نهایی ذخیره را بزنید.
               </p>
             </div>
 
             {/* 2. Settings Toggle List */}
-            <div className="space-y-2.5">
+            <div className="space-y-[8px]">
               {toggleItems.map((item) => {
                 const IconComponent = item.icon;
                 return (
                   <div
                     key={item.id}
                     onClick={item.onChange}
-                    className="p-3.5 bg-[var(--surface-item)] hover:bg-[var(--surface-hover)] rounded-2xl border border-[var(--border)] transition-all flex items-center justify-between gap-3 cursor-pointer select-none group"
+                    className="p-[10px] bg-[var(--surface-item)] hover:bg-[var(--surface-hover)] rounded-[14px] border border-[var(--border)] transition-all flex items-center justify-between gap-2.5 cursor-pointer select-none group"
                   >
                     {/* Icon + Title on the right */}
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center gap-2.5 min-w-0">
                       <div
-                        className={`w-10 h-10 rounded-full flex items-center justify-center border shrink-0 transition-transform group-hover:scale-105 ${item.iconBg}`}
+                        className={`w-9 h-9 rounded-full flex items-center justify-center border shrink-0 transition-transform group-hover:scale-105 ${item.iconBg}`}
                       >
                         <IconComponent className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
-                        <h4 className="text-sm font-bold text-[var(--text)]">{item.title}</h4>
-                        <p className="text-[11px] text-[var(--text-2)]">{item.description}</p>
+                        <h4 className="text-[13px] font-bold text-[var(--text)]">{item.title}</h4>
+                        <p className="text-[12px] text-[var(--text-2)]">{item.description}</p>
                       </div>
                     </div>
 
-                    {/* Interactive Animated Toggle Switch on the left */}
+                    {/* Interactive Animated Toggle Switch (40x22px) */}
                     <div
                       role="switch"
                       aria-checked={item.value}
-                      className={`relative w-12 h-7 rounded-full transition-colors duration-300 p-1 flex items-center shrink-0 dir-ltr ${
+                      className={`relative w-[40px] h-[22px] rounded-full transition-colors duration-300 p-[3px] flex items-center shrink-0 dir-ltr ${
                         item.value ? 'bg-[var(--switch-on-bg)]' : 'bg-[var(--switch-off-bg)]'
                       }`}
                     >
                       <motion.div
-                        animate={{ x: item.value ? 20 : 0 }}
+                        animate={{ x: item.value ? 18 : 0 }}
                         transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-                        className="w-5 h-5 bg-white rounded-full shadow-md pointer-events-none"
+                        className="w-[16px] h-[16px] bg-white rounded-full shadow-md pointer-events-none"
                       />
                     </div>
                   </div>
@@ -237,9 +237,9 @@ export const SettingsModal: React.FC = () => {
             </div>
 
             {/* Mobile / Fullscreen Frame Mode option */}
-            <div className="p-3.5 bg-[var(--surface-item)] rounded-2xl border border-[var(--border)] flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-full bg-[var(--surface-2)] text-[var(--accent)] border border-[var(--border)] flex items-center justify-center shrink-0">
+            <div className="p-[10px] bg-[var(--surface-item)] rounded-[14px] border border-[var(--border)] flex items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 rounded-full bg-[var(--surface-2)] text-[var(--accent)] border border-[var(--border)] flex items-center justify-center shrink-0">
                   {settings.isCompactFrame ? (
                     <Smartphone className="w-5 h-5" />
                   ) : (
@@ -247,8 +247,8 @@ export const SettingsModal: React.FC = () => {
                   )}
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-sm font-bold text-[var(--text)]">حالت نمایش قاب موبایل</h4>
-                  <p className="text-[11px] text-[var(--text-2)]">
+                  <h4 className="text-[13px] font-bold text-[var(--text)]">حالت نمایش قاب موبایل</h4>
+                  <p className="text-[12px] text-[var(--text-2)]">
                     تغییر عرض صفحه در دسکتاپ (ستون {mobileFrameWidthLabel} / تمام‌عرض)
                   </p>
                 </div>
@@ -261,7 +261,7 @@ export const SettingsModal: React.FC = () => {
                     isCompactFrame: !prev.isCompactFrame,
                   }));
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shrink-0 ${
+                className={`min-h-[36px] px-3 py-1.5 rounded-xl text-[13px] font-semibold border transition-all cursor-pointer shrink-0 ${
                   settings.isCompactFrame
                     ? 'bg-[var(--menu-active-bg)] text-[var(--menu-active-text)] border-[var(--menu-active-bg)]'
                     : 'bg-[var(--surface-2)] text-[var(--text-2)] border-[var(--border)]'
@@ -274,12 +274,12 @@ export const SettingsModal: React.FC = () => {
           </div>
 
           {/* Actions: Save & Reset to Default */}
-          <div className="px-4 pb-4 pt-3 sm:px-6 sm:pb-6 sm:pt-4 border-t border-[var(--border)] space-y-2.5 shrink-0">
+          <div className="p-[14px] border-t border-[var(--border)] space-y-2 shrink-0">
             <div className="flex flex-col sm:flex-row gap-2">
               <button
                 type="button"
                 onClick={handleSaveSettings}
-                className="flex-1 py-3 px-4 rounded-2xl bg-[image:var(--cta-gradient)] hover:bg-[image:var(--cta-gradient-hover)] text-[var(--on-accent)] text-sm font-bold transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
+                className="flex-1 min-h-[38px] h-[38px] px-3.5 rounded-[14px] bg-[image:var(--cta-gradient)] hover:bg-[image:var(--cta-gradient-hover)] text-[var(--on-accent)] text-[13px] font-bold transition-all shadow-lg flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
               >
                 <Save className="w-5 h-5" />
                 <span>ذخیره تنظیمات</span>
@@ -288,14 +288,14 @@ export const SettingsModal: React.FC = () => {
               <button
                 type="button"
                 onClick={handleResetDefaults}
-                className="py-3 px-4 rounded-2xl bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--text-strong)] text-xs sm:text-sm font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                className="min-h-[38px] h-[38px] px-3.5 rounded-[14px] bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] border border-[var(--border)] text-[var(--text-strong)] text-[13px] font-bold transition-colors flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>بازنشانی به پیش‌فرض</span>
               </button>
             </div>
 
-            <p className="text-center text-xs text-[var(--text-muted)]">
+            <p className="text-center text-[12px] text-[var(--text-muted)]">
               در صورت بستن بدون ذخیره، تغییرات به حالت قبلی بازمی‌گردند
             </p>
           </div>
