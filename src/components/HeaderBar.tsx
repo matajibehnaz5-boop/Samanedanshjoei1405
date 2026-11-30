@@ -415,10 +415,10 @@ export const HeaderBar: React.FC = React.memo(() => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={closeMenu}
-              className="fixed inset-x-0 top-[var(--vv-top,0px)] h-[var(--vvh,100dvh)] z-[var(--z-menu)] bg-[var(--backdrop)] backdrop-blur-md [transform:translateZ(0)]"
+              className="fixed inset-0 top-[var(--vv-top,0px)] h-[var(--vvh,100dvh)] z-[var(--z-menu)] bg-[var(--backdrop)] backdrop-blur-md [transform:translateZ(0)]"
             />
 
-            {/* Drawer Panel (Slide-in) */}
+            {/* Drawer Panel (Slide-in from side on mobile & desktop) */}
             <motion.div
               role="dialog"
               aria-modal="true"
@@ -428,29 +428,32 @@ export const HeaderBar: React.FC = React.memo(() => {
               exit={{ x: language === 'fa' ? '100%' : '-100%' }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className={`fixed top-[var(--vv-top,0px)] ${language === 'fa' ? 'right-0 border-l' : 'left-0 border-r'} h-[var(--vvh,100dvh)] max-h-[var(--vvh,100dvh)] z-[var(--z-menu)] w-[270px] sm:w-80 max-w-[85vw] bg-[var(--menu-bg)] border-[var(--menu-border)] shadow-[var(--menu-shadow)] flex flex-col text-[var(--menu-text)] overflow-hidden will-change-transform [transform:translateZ(0)]`}
+              className={`fixed top-[var(--vv-top,0px)] ${
+                language === 'fa' ? 'right-0 border-l' : 'left-0 border-r'
+              } h-[var(--vvh,100dvh)] max-h-[var(--vvh,100dvh)] z-[var(--z-menu)] w-[50vw] min-w-[200px] max-w-[320px] sm:w-80 sm:min-w-0 sm:max-w-[85vw] bg-[var(--menu-bg)] border-[var(--menu-border)] shadow-[var(--menu-shadow)] flex flex-col text-[var(--menu-text)] overflow-hidden will-change-transform [transform:translateZ(0)]`}
+              style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
             >
               {/* Fixed Drawer Header */}
-              <div className="shrink-0 px-[12px] pt-[12px] pb-2.5 sm:px-6 sm:pt-6 sm:pb-4 border-b border-[var(--menu-border)] flex items-center justify-between">
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] flex items-center justify-center shadow-sm">
+              <div className="shrink-0 px-3 sm:px-6 pt-[12px] pb-2.5 sm:pt-6 sm:pb-4 border-b border-[var(--menu-border)] flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] flex items-center justify-center shadow-sm shrink-0">
                     <Menu className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--menu-icon)]" />
                   </div>
-                  <h3 className="text-[15px] sm:text-base font-bold text-[var(--menu-text)]">
+                  <h3 className="text-[14px] sm:text-base font-bold text-[var(--menu-text)] truncate">
                     {t('topMenu')}
                   </h3>
                 </div>
                 <button
                   onClick={closeMenu}
                   aria-label="بستن"
-                  className="min-w-[34px] min-h-[34px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-1.5 sm:p-2 rounded-xl hover:bg-[var(--menu-hover-bg)] text-[var(--menu-sub-text)] hover:text-[var(--menu-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-colors cursor-pointer"
+                  className="min-w-[32px] min-h-[32px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-1.5 sm:p-2 rounded-xl hover:bg-[var(--menu-hover-bg)] text-[var(--menu-sub-text)] hover:text-[var(--menu-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-colors cursor-pointer shrink-0"
                 >
                   <X className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
               </div>
 
               {/* Scrollable Drawer Menu Items */}
-              <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-[12px] py-3 sm:px-6 sm:py-4 space-y-1.5 sm:space-y-3">
+              <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2.5 sm:px-6 py-2.5 sm:py-4 space-y-1.5 sm:space-y-3">
                   {/* Auth Button at top of Drawer */}
                   <button
                     onClick={() => {
@@ -461,22 +464,22 @@ export const HeaderBar: React.FC = React.memo(() => {
                         setActiveModal('form_login');
                       }
                     }}
-                    className="w-full flex items-center justify-between p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] border border-[var(--menu-border)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-all cursor-pointer group shadow-sm"
+                    className="w-full flex items-center justify-between gap-1.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] border border-[var(--menu-border)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-all cursor-pointer group shadow-sm"
                   >
-                    <div className="flex items-center gap-2.5 sm:gap-3">
-                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] flex items-center justify-center shrink-0">
+                    <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                      <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] flex items-center justify-center shrink-0">
                         <User className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--menu-icon)]" />
                       </div>
-                      <div className="flex flex-col text-start">
-                        <span className="text-xs font-bold text-[var(--menu-text)]">
+                      <div className="flex flex-col text-start min-w-0 flex-1">
+                        <span className="text-xs font-bold text-[var(--menu-text)] leading-snug break-words">
                           {isLoggedIn ? `${t('logoutShort')} (${studentProfile.name})` : 'ورود به حساب کاربری'}
                         </span>
-                        <span className="text-[11px] text-[var(--menu-sub-text)] font-medium">
+                        <span className="text-[11px] text-[var(--menu-sub-text)] font-medium leading-snug break-words">
                           {isLoggedIn ? 'نشست کاربری فعال' : 'احراز هویت سامانه'}
                         </span>
                       </div>
                     </div>
-                    <span className="text-xs text-[var(--menu-active-text)] font-bold px-2.5 py-1 bg-[var(--menu-active-bg)] rounded-lg transition-opacity group-hover:opacity-90">
+                    <span className="text-[11px] sm:text-xs text-[var(--menu-active-text)] font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[var(--menu-active-bg)] rounded-lg transition-opacity group-hover:opacity-90 shrink-0">
                       {isLoggedIn ? t('logoutShort') : t('loginShort')}
                     </span>
                   </button>
@@ -490,23 +493,23 @@ export const HeaderBar: React.FC = React.memo(() => {
                         onClick={() => {
                           setActiveModal('admin_cartable');
                         }}
-                        className={`w-full flex items-center justify-between gap-2 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
+                        className={`w-full flex items-center justify-between gap-2 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
                           activeModal === 'admin_cartable'
                             ? 'bg-[var(--menu-active-bg)] text-[var(--menu-active-text)] border-[var(--menu-active-bg)]'
                             : 'bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] text-[var(--menu-text)] border-[var(--menu-border)] hover:border-[var(--accent)]'
                         }`}
                       >
-                        <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-                          <div className={`p-2 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform shrink-0 ${
+                        <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1">
+                          <div className={`p-1.5 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform shrink-0 ${
                             activeModal === 'admin_cartable'
                               ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                               : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                           }`}>
                             <LayoutDashboard className="w-5 h-5" />
                           </div>
-                          <div className="flex flex-col min-w-0">
-                            <span>کارتابل</span>
-                            <span className={`text-[11px] sm:text-xs font-normal truncate ${activeModal === 'admin_cartable' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>کارتابل و پیگیری کارها</span>
+                          <div className="flex flex-col min-w-0 flex-1">
+                            <span className="leading-snug break-words">کارتابل</span>
+                            <span className={`text-[11px] sm:text-xs font-normal leading-snug break-words ${activeModal === 'admin_cartable' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>کارتابل و پیگیری کارها</span>
                           </div>
                         </div>
                         {adminCartablePendingCount > 0 && (
@@ -522,22 +525,22 @@ export const HeaderBar: React.FC = React.memo(() => {
                         onClick={() => {
                           setActiveModal('thesis_list');
                         }}
-                        className={`w-full flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
+                        className={`w-full flex items-center gap-2 sm:gap-3.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
                           activeModal === 'thesis_list'
                             ? 'bg-[var(--menu-active-bg)] text-[var(--menu-active-text)] border-[var(--menu-active-bg)]'
                             : 'bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] text-[var(--menu-text)] border-[var(--menu-border)] hover:border-[var(--accent)]'
                         }`}
                       >
-                        <div className={`p-2 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform ${
+                        <div className={`p-1.5 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform shrink-0 ${
                           activeModal === 'thesis_list'
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                         }`}>
                           <FileText className="w-5 h-5" />
                         </div>
-                        <div className="flex flex-col">
-                          <span>لیست پایان‌نامه‌ها</span>
-                          <span className={`text-[11px] sm:text-xs font-normal ${activeModal === 'thesis_list' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>مشاهده و پیگیری پایان‌نامه‌ها</span>
+                        <div className="flex flex-col min-w-0 flex-1">
+                          <span className="leading-snug break-words">لیست پایان‌نامه‌ها</span>
+                          <span className={`text-[11px] sm:text-xs font-normal leading-snug break-words ${activeModal === 'thesis_list' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>مشاهده و پیگیری پایان‌نامه‌ها</span>
                         </div>
                       </button>
 
@@ -547,22 +550,22 @@ export const HeaderBar: React.FC = React.memo(() => {
                         onClick={() => {
                           setActiveModal('professor_capacity');
                         }}
-                        className={`w-full flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
+                        className={`w-full flex items-center gap-2 sm:gap-3.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
                           activeModal === 'professor_capacity'
                             ? 'bg-[var(--menu-active-bg)] text-[var(--menu-active-text)] border-[var(--menu-active-bg)]'
                             : 'bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] text-[var(--menu-text)] border-[var(--menu-border)] hover:border-[var(--accent)]'
                         }`}
                       >
-                        <div className={`p-2 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform ${
+                        <div className={`p-1.5 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform shrink-0 ${
                           activeModal === 'professor_capacity'
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                         }`}>
                           <Users className="w-5 h-5" />
                         </div>
-                        <div className="flex flex-col">
-                          <span>ظرفیت اساتید</span>
-                          <span className={`text-[11px] sm:text-xs font-normal ${activeModal === 'professor_capacity' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>بررسی و مدیریت ظرفیت راهنمایی</span>
+                        <div className="flex flex-col min-w-0 flex-1">
+                          <span className="leading-snug break-words">ظرفیت اساتید</span>
+                          <span className={`text-[11px] sm:text-xs font-normal leading-snug break-words ${activeModal === 'professor_capacity' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>بررسی و مدیریت ظرفیت راهنمایی</span>
                         </div>
                       </button>
 
@@ -572,22 +575,22 @@ export const HeaderBar: React.FC = React.memo(() => {
                         onClick={() => {
                           setActiveModal('defense_sessions');
                         }}
-                        className={`w-full flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
+                        className={`w-full flex items-center gap-2 sm:gap-3.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
                           activeModal === 'defense_sessions'
                             ? 'bg-[var(--menu-active-bg)] text-[var(--menu-active-text)] border-[var(--menu-active-bg)]'
                             : 'bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] text-[var(--menu-text)] border-[var(--menu-border)] hover:border-[var(--accent)]'
                         }`}
                       >
-                        <div className={`p-2 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform ${
+                        <div className={`p-1.5 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform shrink-0 ${
                           activeModal === 'defense_sessions'
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                         }`}>
                           <CalendarDays className="w-5 h-5" />
                         </div>
-                        <div className="flex flex-col">
-                          <span>جلسات دفاع</span>
-                          <span className={`text-[11px] sm:text-xs font-normal ${activeModal === 'defense_sessions' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>زمان‌بندی و برنامه‌ریزی دفاع</span>
+                        <div className="flex flex-col min-w-0 flex-1">
+                          <span className="leading-snug break-words">جلسات دفاع</span>
+                          <span className={`text-[11px] sm:text-xs font-normal leading-snug break-words ${activeModal === 'defense_sessions' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>زمان‌بندی و برنامه‌ریزی دفاع</span>
                         </div>
                       </button>
 
@@ -596,19 +599,19 @@ export const HeaderBar: React.FC = React.memo(() => {
                         <button
                           type="button"
                           onClick={() => setIsEduOpen((prev) => !prev)}
-                          className="w-full flex items-center justify-between p-2.5 sm:p-3.5 hover:bg-[var(--menu-hover-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-all text-xs sm:text-sm font-bold text-[var(--menu-text)] text-right cursor-pointer group"
+                          className="w-full flex items-center justify-between gap-1.5 p-2 sm:p-3.5 hover:bg-[var(--menu-hover-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-all text-xs sm:text-sm font-bold text-[var(--menu-text)] text-right cursor-pointer group"
                         >
-                          <div className="flex items-center gap-2.5 sm:gap-3.5">
-                            <div className="p-2 sm:p-2.5 rounded-xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] text-[var(--menu-icon)] group-hover:scale-105 transition-transform">
+                          <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1">
+                            <div className="p-1.5 sm:p-2.5 rounded-xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] text-[var(--menu-icon)] group-hover:scale-105 transition-transform shrink-0">
                               <GraduationCap className="w-5 h-5" />
                             </div>
-                            <div className="flex flex-col">
-                              <span>امور آموزش</span>
-                              <span className="text-[11px] sm:text-xs font-normal text-[var(--menu-sub-text)]">مدیریت گروه‌ها، رشته‌ها و کارمندان</span>
+                            <div className="flex flex-col min-w-0 flex-1">
+                              <span className="leading-snug break-words">امور آموزش</span>
+                              <span className="text-[11px] sm:text-xs font-normal text-[var(--menu-sub-text)] leading-snug break-words">مدیریت گروه‌ها، رشته‌ها و کارمندان</span>
                             </div>
                           </div>
                           <ChevronDown
-                            className={`w-4 h-4 text-[var(--menu-sub-text)] transition-transform duration-200 ${
+                            className={`w-4 h-4 text-[var(--menu-sub-text)] transition-transform duration-200 shrink-0 ${
                               isEduOpen ? 'rotate-180 text-[var(--menu-icon)]' : ''
                             }`}
                           />
@@ -649,26 +652,26 @@ export const HeaderBar: React.FC = React.memo(() => {
                         <button
                           type="button"
                           onClick={() => setIsProfOpen((prev) => !prev)}
-                          className="w-full flex items-center justify-between p-2.5 sm:p-3.5 hover:bg-[var(--menu-hover-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-all text-xs sm:text-sm font-bold text-[var(--menu-text)] text-right cursor-pointer group"
+                          className="w-full flex items-center justify-between gap-1.5 p-2 sm:p-3.5 hover:bg-[var(--menu-hover-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-all text-xs sm:text-sm font-bold text-[var(--menu-text)] text-right cursor-pointer group"
                         >
-                          <div className="flex items-center gap-2.5 sm:gap-3.5">
-                            <div className="p-2 sm:p-2.5 rounded-xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] text-[var(--menu-icon)] group-hover:scale-105 transition-transform">
+                          <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1">
+                            <div className="p-1.5 sm:p-2.5 rounded-xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] text-[var(--menu-icon)] group-hover:scale-105 transition-transform shrink-0">
                               <UserCheck className="w-5 h-5" />
                             </div>
-                            <div className="flex flex-col">
-                              <span>امور اساتید</span>
-                              <span className="text-[11px] sm:text-xs font-normal text-[var(--menu-sub-text)]">مدیریت اساتید و دسترسی‌ها</span>
+                            <div className="flex flex-col min-w-0 flex-1">
+                              <span className="leading-snug break-words">امور اساتید</span>
+                              <span className="text-[11px] sm:text-xs font-normal text-[var(--menu-sub-text)] leading-snug break-words">مدیریت اساتید و دسترسی‌ها</span>
                             </div>
                           </div>
                           <ChevronDown
-                            className={`w-4 h-4 text-[var(--menu-sub-text)] transition-transform duration-200 ${
+                            className={`w-4 h-4 text-[var(--menu-sub-text)] transition-transform duration-200 shrink-0 ${
                               isProfOpen ? 'rotate-180 text-[var(--menu-icon)]' : ''
                             }`}
                           />
                         </button>
 
                         {isProfOpen && (
-                          <div className="px-3 pb-3 pt-1.5 space-y-1.5 border-t border-[var(--menu-border)]">
+                          <div className="px-2.5 sm:px-3 pb-2.5 sm:pb-3 pt-1.5 space-y-1.5 border-t border-[var(--menu-border)]">
                             {([
                               ['professor_register', 'ثبت نام اساتید'],
                               ['professor_list', 'لیست اساتید'],
@@ -702,26 +705,26 @@ export const HeaderBar: React.FC = React.memo(() => {
                         <button
                           type="button"
                           onClick={() => setIsStudentOpen((prev) => !prev)}
-                          className="w-full flex items-center justify-between p-2.5 sm:p-3.5 hover:bg-[var(--menu-hover-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-all text-xs sm:text-sm font-bold text-[var(--menu-text)] text-right cursor-pointer group"
+                          className="w-full flex items-center justify-between gap-1.5 p-2 sm:p-3.5 hover:bg-[var(--menu-hover-bg)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-all text-xs sm:text-sm font-bold text-[var(--menu-text)] text-right cursor-pointer group"
                         >
-                          <div className="flex items-center gap-2.5 sm:gap-3.5">
-                            <div className="p-2 sm:p-2.5 rounded-xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] text-[var(--menu-icon)] group-hover:scale-105 transition-transform">
+                          <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1">
+                            <div className="p-1.5 sm:p-2.5 rounded-xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] text-[var(--menu-icon)] group-hover:scale-105 transition-transform shrink-0">
                               <Contact className="w-5 h-5" />
                             </div>
-                            <div className="flex flex-col">
-                              <span>امور دانشجویان</span>
-                              <span className="text-[11px] sm:text-xs font-normal text-[var(--menu-sub-text)]">ثبت‌نام و مدیریت دانشجویان</span>
+                            <div className="flex flex-col min-w-0 flex-1">
+                              <span className="leading-snug break-words">امور دانشجویان</span>
+                              <span className="text-[11px] sm:text-xs font-normal text-[var(--menu-sub-text)] leading-snug break-words">ثبت‌نام و مدیریت دانشجویان</span>
                             </div>
                           </div>
                           <ChevronDown
-                            className={`w-4 h-4 text-[var(--menu-sub-text)] transition-transform duration-200 ${
+                            className={`w-4 h-4 text-[var(--menu-sub-text)] transition-transform duration-200 shrink-0 ${
                               isStudentOpen ? 'rotate-180 text-[var(--menu-icon)]' : ''
                             }`}
                           />
                         </button>
 
                         {isStudentOpen && (
-                          <div className="px-3 pb-3 pt-1.5 space-y-1.5 border-t border-[var(--menu-border)]">
+                          <div className="px-2.5 sm:px-3 pb-2.5 sm:pb-3 pt-1.5 space-y-1.5 border-t border-[var(--menu-border)]">
                             {([
                               ['student_bulk_register', 'ثبت نام اولیه (گروهی)'],
                               ['student_register', 'ثبت نام (انفرادی)'],
@@ -756,22 +759,22 @@ export const HeaderBar: React.FC = React.memo(() => {
                         onClick={() => {
                           setActiveModal('thesis_affairs');
                         }}
-                        className={`w-full flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
+                        className={`w-full flex items-center gap-2 sm:gap-3.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
                           activeModal === 'thesis_affairs'
                             ? 'bg-[var(--menu-active-bg)] text-[var(--menu-active-text)] border-[var(--menu-active-bg)]'
                             : 'bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] text-[var(--menu-text)] border-[var(--menu-border)] hover:border-[var(--accent)]'
                         }`}
                       >
-                        <div className={`p-2 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform ${
+                        <div className={`p-1.5 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform shrink-0 ${
                           activeModal === 'thesis_affairs'
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                         }`}>
                           <FolderKanban className="w-5 h-5" />
                         </div>
-                        <div className="flex flex-col">
-                          <span>امور پایان‌نامه‌ها</span>
-                          <span className={`text-[11px] sm:text-xs font-normal ${activeModal === 'thesis_affairs' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>فرآیندها و تاییدیه‌های پایان‌نامه</span>
+                        <div className="flex flex-col min-w-0 flex-1">
+                          <span className="leading-snug break-words">امور پایان‌نامه‌ها</span>
+                          <span className={`text-[11px] sm:text-xs font-normal leading-snug break-words ${activeModal === 'thesis_affairs' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>فرآیندها و تاییدیه‌های پایان‌نامه</span>
                         </div>
                       </button>
 
@@ -781,22 +784,22 @@ export const HeaderBar: React.FC = React.memo(() => {
                         onClick={() => {
                           setActiveModal('admin_users');
                         }}
-                        className={`w-full flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
+                        className={`w-full flex items-center gap-2 sm:gap-3.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
                           activeModal === 'admin_users'
                             ? 'bg-[var(--menu-active-bg)] text-[var(--menu-active-text)] border-[var(--menu-active-bg)]'
                             : 'bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] text-[var(--menu-text)] border-[var(--menu-border)] hover:border-[var(--accent)]'
                         }`}
                       >
-                        <div className={`p-2 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform ${
+                        <div className={`p-1.5 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform shrink-0 ${
                           activeModal === 'admin_users'
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                         }`}>
                           <UserCog className="w-5 h-5" />
                         </div>
-                        <div className="flex flex-col">
-                          <span>کاربران</span>
-                          <span className={`text-[11px] sm:text-xs font-normal ${activeModal === 'admin_users' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>مدیریت حساب‌ها و دسترسی‌ها</span>
+                        <div className="flex flex-col min-w-0 flex-1">
+                          <span className="leading-snug break-words">کاربران</span>
+                          <span className={`text-[11px] sm:text-xs font-normal leading-snug break-words ${activeModal === 'admin_users' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>مدیریت حساب‌ها و دسترسی‌ها</span>
                         </div>
                       </button>
 
@@ -806,22 +809,22 @@ export const HeaderBar: React.FC = React.memo(() => {
                         onClick={() => {
                           setActiveModal('settings');
                         }}
-                        className={`w-full flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
+                        className={`w-full flex items-center gap-2 sm:gap-3.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
                           activeModal === 'settings'
                             ? 'bg-[var(--menu-active-bg)] text-[var(--menu-active-text)] border-[var(--menu-active-bg)]'
                             : 'bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] text-[var(--menu-text)] border-[var(--menu-border)] hover:border-[var(--accent)]'
                         }`}
                       >
-                        <div className={`p-2 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform ${
+                        <div className={`p-1.5 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform shrink-0 ${
                           activeModal === 'settings'
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon-muted)]'
                         }`}>
                           <Settings className="w-5 h-5" />
                         </div>
-                        <div className="flex flex-col">
-                          <span>تنظیمات</span>
-                          <span className={`text-[11px] sm:text-xs font-normal ${activeModal === 'settings' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>پیکربندی حساب و سامانه</span>
+                        <div className="flex flex-col min-w-0 flex-1">
+                          <span className="leading-snug break-words">تنظیمات</span>
+                          <span className={`text-[11px] sm:text-xs font-normal leading-snug break-words ${activeModal === 'settings' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>پیکربندی حساب و سامانه</span>
                         </div>
                       </button>
 
@@ -831,22 +834,22 @@ export const HeaderBar: React.FC = React.memo(() => {
                         onClick={() => {
                           setActiveModal('chat');
                         }}
-                        className={`w-full flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
+                        className={`w-full flex items-center gap-2 sm:gap-3.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
                           activeModal === 'chat'
                             ? 'bg-[var(--menu-active-bg)] text-[var(--menu-active-text)] border-[var(--menu-active-bg)]'
                             : 'bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] text-[var(--menu-text)] border-[var(--menu-border)] hover:border-[var(--accent)]'
                         }`}
                       >
-                        <div className={`p-2 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform ${
+                        <div className={`p-1.5 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform shrink-0 ${
                           activeModal === 'chat'
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                         }`}>
                           <MessageSquare className="w-5 h-5" />
                         </div>
-                        <div className="flex flex-col">
-                          <span>پیام‌ها</span>
-                          <span className={`text-[11px] sm:text-xs font-normal ${activeModal === 'chat' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>گفتگو و پیام‌های سامانه</span>
+                        <div className="flex flex-col min-w-0 flex-1">
+                          <span className="leading-snug break-words">پیام‌ها</span>
+                          <span className={`text-[11px] sm:text-xs font-normal leading-snug break-words ${activeModal === 'chat' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>گفتگو و پیام‌های سامانه</span>
                         </div>
                       </button>
                     </>
@@ -858,27 +861,27 @@ export const HeaderBar: React.FC = React.memo(() => {
                           onClick={() => {
                                                         setActiveModal('profile');
                           }}
-                          className={`w-full flex items-center justify-between p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm text-right ${
+                          className={`w-full flex items-center justify-between gap-1.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm text-right ${
                             activeModal === 'profile'
                               ? 'bg-[var(--menu-active-bg)] text-[var(--menu-active-text)] border-[var(--menu-active-bg)]'
                               : 'bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] text-[var(--menu-text)] border-[var(--menu-border)] hover:border-[var(--accent)]'
                           }`}
                         >
-                          <div className="flex items-center gap-2.5 sm:gap-3">
+                          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
                             <UserAvatar size="sm" showStatus={settings.showOnlineStatus} />
-                            <div className="flex flex-col text-right">
-                              <span className="text-xs sm:text-sm font-bold">
+                            <div className="flex flex-col text-right min-w-0 flex-1">
+                              <span className="text-xs sm:text-sm font-bold leading-snug break-words">
                                 {studentProfile.name || 'کاربر'}
                               </span>
                               {settings.showOnlineStatus && (
                                 <div className="flex items-center gap-1.5 mt-0.5">
-                                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                                  <span className={`text-[11px] sm:text-xs font-medium ${activeModal === 'profile' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>وضعیت: آنلاین</span>
+                                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                                  <span className={`text-[11px] sm:text-xs font-medium leading-snug break-words ${activeModal === 'profile' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>وضعیت: آنلاین</span>
                                 </div>
                               )}
                             </div>
                           </div>
-                          <span className={`text-xs font-semibold group-hover:underline ${activeModal === 'profile' ? 'text-[var(--menu-active-text)]' : 'text-[var(--menu-icon)]'}`}>مشاهده</span>
+                          <span className={`text-[11px] sm:text-xs font-semibold group-hover:underline shrink-0 ${activeModal === 'profile' ? 'text-[var(--menu-active-text)]' : 'text-[var(--menu-icon)]'}`}>مشاهده</span>
                         </button>
                       )}
 
@@ -886,22 +889,22 @@ export const HeaderBar: React.FC = React.memo(() => {
                         onClick={() => {
                           setActiveModal('analytics');
                         }}
-                        className={`w-full flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
+                        className={`w-full flex items-center gap-2 sm:gap-3.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
                           activeModal === 'analytics'
                             ? 'bg-[var(--menu-active-bg)] text-[var(--menu-active-text)] border-[var(--menu-active-bg)]'
                             : 'bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] text-[var(--menu-text)] border-[var(--menu-border)] hover:border-[var(--accent)]'
                         }`}
                       >
-                        <div className={`p-2 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform ${
+                        <div className={`p-1.5 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform shrink-0 ${
                           activeModal === 'analytics'
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                         }`}>
                           <LayoutDashboard className="w-5 h-5" />
                         </div>
-                        <div className="flex flex-col">
-                          <span>داشبورد</span>
-                          <span className={`text-[11px] sm:text-xs font-normal ${activeModal === 'analytics' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>نمای کلی و برنامه‌ها</span>
+                        <div className="flex flex-col min-w-0 flex-1">
+                          <span className="leading-snug break-words">داشبورد</span>
+                          <span className={`text-[11px] sm:text-xs font-normal leading-snug break-words ${activeModal === 'analytics' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>نمای کلی و برنامه‌ها</span>
                         </div>
                       </button>
 
@@ -909,14 +912,14 @@ export const HeaderBar: React.FC = React.memo(() => {
                         onClick={() => {
                           setActiveModal('analytics');
                         }}
-                        className="w-full flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] border border-[var(--menu-border)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-all text-xs sm:text-sm font-bold text-[var(--menu-text)] text-right cursor-pointer group shadow-sm"
+                        className="w-full flex items-center gap-2 sm:gap-3.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] border border-[var(--menu-border)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-all text-xs sm:text-sm font-bold text-[var(--menu-text)] text-right cursor-pointer group shadow-sm"
                       >
-                        <div className="p-2 sm:p-2.5 rounded-xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] text-[var(--menu-icon-alt)] group-hover:scale-105 transition-transform">
+                        <div className="p-1.5 sm:p-2.5 rounded-xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] text-[var(--menu-icon-alt)] group-hover:scale-105 transition-transform shrink-0">
                           <TrendingUp className="w-5 h-5" />
                         </div>
-                        <div className="flex flex-col">
-                          <span>آمار تحصیلی</span>
-                          <span className="text-[11px] sm:text-xs font-normal text-[var(--menu-sub-text)]">گزارش‌ها و نمودارها</span>
+                        <div className="flex flex-col min-w-0 flex-1">
+                          <span className="leading-snug break-words">آمار تحصیلی</span>
+                          <span className="text-[11px] sm:text-xs font-normal text-[var(--menu-sub-text)] leading-snug break-words">گزارش‌ها و نمودارها</span>
                         </div>
                       </button>
 
@@ -924,22 +927,22 @@ export const HeaderBar: React.FC = React.memo(() => {
                         onClick={() => {
                           setActiveModal('settings');
                         }}
-                        className={`w-full flex items-center gap-2.5 sm:gap-3.5 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
+                        className={`w-full flex items-center gap-2 sm:gap-3.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
                           activeModal === 'settings'
                             ? 'bg-[var(--menu-active-bg)] text-[var(--menu-active-text)] border-[var(--menu-active-bg)]'
                             : 'bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] text-[var(--menu-text)] border-[var(--menu-border)] hover:border-[var(--accent)]'
                         }`}
                       >
-                        <div className={`p-2 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform ${
+                        <div className={`p-1.5 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform shrink-0 ${
                           activeModal === 'settings'
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon-muted)]'
                         }`}>
                           <Settings className="w-5 h-5" />
                         </div>
-                        <div className="flex flex-col">
-                          <span>تنظیمات</span>
-                          <span className={`text-[11px] sm:text-xs font-normal ${activeModal === 'settings' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>پیکربندی حساب و سامانه</span>
+                        <div className="flex flex-col min-w-0 flex-1">
+                          <span className="leading-snug break-words">تنظیمات</span>
+                          <span className={`text-[11px] sm:text-xs font-normal leading-snug break-words ${activeModal === 'settings' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>پیکربندی حساب و سامانه</span>
                         </div>
                       </button>
                     </>
@@ -947,8 +950,8 @@ export const HeaderBar: React.FC = React.memo(() => {
               </div>
 
               {/* Fixed Drawer Footer */}
-              <div className="shrink-0 px-[12px] pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] sm:px-6 sm:pt-4 sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] border-t border-[var(--menu-border)] text-center text-[11px] sm:text-xs text-[var(--menu-sub-text)]">
-                <p className="font-semibold text-[var(--menu-text)]">{instituteName}</p>
+              <div className="shrink-0 px-3 sm:px-6 pt-2.5 pb-[calc(10px+env(safe-area-inset-bottom,0px))] sm:pt-4 sm:pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] border-t border-[var(--menu-border)] text-center text-[11px] sm:text-xs text-[var(--menu-sub-text)]">
+                <p className="font-semibold text-[var(--menu-text)] break-words">{instituteName}</p>
                 <p className="mt-1 text-[11px] text-[var(--menu-sub-text)]">سامانه مدیریت دانشجویی - نسخه v2.0</p>
               </div>
             </motion.div>

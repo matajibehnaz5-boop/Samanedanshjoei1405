@@ -607,16 +607,16 @@ textarea {
     font-size: 14px !important;
   }
 
-  header div:first-child {
+  header > div:first-child {
     height: 56px !important;
   }
 
-  header button {
+  header > div:first-child button {
     min-height: 40px !important;
     height: 40px !important;
   }
 
-  header h1 {
+  header > div:first-child h1 {
     font-size: 15.5px !important;
   }
 }
@@ -735,10 +735,10 @@ textarea {
 }
 
 html.keyboard-open [data-chatbot-window] {
-  top: calc(var(--vv-top, 0px) + 72px);
-  bottom: auto;
-  height: calc(var(--vvh, 100dvh) - 80px);
-  max-height: calc(var(--vvh, 100dvh) - 80px);
+  top: calc(var(--vv-top, 0px) + 8px) !important;
+  bottom: auto !important;
+  height: calc(var(--vvh, 100dvh) - 16px) !important;
+  max-height: calc(var(--vvh, 100dvh) - 16px) !important;
 }
 
 html.keyboard-open [data-chatbot-suggestions] {
