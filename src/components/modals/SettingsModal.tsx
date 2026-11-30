@@ -15,6 +15,9 @@ import {
 } from 'lucide-react';
 import { useDashboard, useSettings } from '../../context/DashboardContext';
 
+const toPersianDigits = (value: string) =>
+  value.replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+
 export const SettingsModal: React.FC = () => {
   const { activeModal, closeModal, showToast } = useDashboard();
   const {
@@ -27,10 +30,18 @@ export const SettingsModal: React.FC = () => {
 
   const isOpen = activeModal === 'settings';
   const hasSavedRef = useRef(false);
+  const [mobileFrameWidthLabel, setMobileFrameWidthLabel] = React.useState('۳۴۰px');
 
   useEffect(() => {
     if (isOpen) {
       hasSavedRef.current = false;
+    }
+    if (typeof window === 'undefined') return;
+    const rawWidth = getComputedStyle(document.documentElement)
+      .getPropertyValue('--mobile-frame-width')
+      .trim();
+    if (rawWidth) {
+      setMobileFrameWidthLabel(toPersianDigits(rawWidth));
     }
   }, [isOpen]);
 
@@ -238,7 +249,7 @@ export const SettingsModal: React.FC = () => {
                 <div className="min-w-0">
                   <h4 className="text-sm font-bold text-[var(--text)]">حالت نمایش قاب موبایل</h4>
                   <p className="text-[11px] text-[var(--text-2)]">
-                    تغییر عرض صفحه در دسکتاپ (ستون ۳۸۰px / تمام‌عرض)
+                    تغییر عرض صفحه در دسکتاپ (ستون {mobileFrameWidthLabel} / تمام‌عرض)
                   </p>
                 </div>
               </div>

@@ -1,22 +1,275 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { 
-  Bot, 
-  X, 
-  Send, 
-  Sparkles, 
-  Trash2, 
-  User, 
-  Loader2, 
-  HelpCircle 
+import {
+  Bot,
+  X,
+  Send,
+  Sparkles,
+  Trash2,
+  User,
+  Loader2,
+  HelpCircle,
 } from 'lucide-react';
-import { useI18n, useLayerActions, useLayerState, useViewport } from '../../context/DashboardContext';
+import {
+  useI18n,
+  useLayerActions,
+  useLayerState,
+  useViewport,
+} from '../../context/DashboardContext';
 
 export interface ChatMessage {
   id: string;
   role: 'user' | 'model';
   text: string;
   timestamp: string;
+}
+
+function isSafeUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url, window.location.origin);
+    return (
+      parsed.protocol === 'http:' ||
+      parsed.protocol === 'https:' ||
+      parsed.protocol === 'mailto:'
+    );
+  } catch {
+    return false;
+  }
+}
+
+function renderInlineMarkdown(text: string): React.ReactNode[] {
+  const tokenRegex =
+    /(`[^`\n]+`|\*\*\*[^*\n]+\*\*\*|\*\*[^*\n]+\*\*|__[^_\n]+__|\*[^*\n]+\*|\[[^\]\n]+\]\([^)\s]+\))/g;
+  const parts = text.split(tokenRegex);
+
+  return parts.map((part, idx) => {
+    if (!part) return null;
+
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return (
+        <code
+          key={idx}
+          dir="ltr"
+          className="px-1.5 py-0.5 mx-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)] font-mono text-[0.88em] text-[var(--accent)]"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+
+    if (part.startsWith('***') && part.endsWith('***') && part.length > 6) {
+      return (
+        <strong key={idx} className="font-bold italic text-amber-300">
+          {part.slice(3, -3)}
+        </strong>
+      );
+    }
+
+    if (
+      ((part.startsWith('**') && part.endsWith('**')) ||
+        (part.startsWith('__') && part.endsWith('__'))) &&
+      part.length > 4
+    ) {
+      return (
+        <strong key={idx} className="font-bold text-amber-300">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return (
+        <em key={idx} className="italic opacity-95">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
+
+    const linkMatch = part.match(/^\[([^\]\n]+)\]\(([^)\s]+)\)$/);
+    if (linkMatch) {
+      const [, label, href] = linkMatch;
+      if (isSafeUrl(href)) {
+        return (
+          <a
+            key={idx}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline text-[var(--accent)] hover:opacity-80"
+          >
+            {label}
+          </a>
+        );
+      }
+      return label;
+    }
+
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+function renderMarkdownBlocks(text: string): React.ReactNode {
+  const blocks: React.ReactNode[] = [];
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    // Fenced code block
+    if (trimmed.startsWith('```')) {
+      const codeLines: string[] = [];
+      i += 1;
+      while (i < lines.length && !lines[i].trim().startsWith('```')) {
+        codeLines.push(lines[i]);
+        i += 1;
+      }
+      i += 1;
+      blocks.push(
+        <pre
+          key={`code-${i}`}
+          dir="ltr"
+          className="my-1.5 p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] overflow-x-auto text-[12px] font-mono leading-relaxed text-[var(--text-strong)]"
+        >
+          <code>{codeLines.join('\n')}</code>
+        </pre>
+      );
+      continue;
+    }
+
+    // Blank line
+    if (!trimmed) {
+      i += 1;
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+      blocks.push(
+        <hr key={`hr-${i}`} className="my-2 border-t border-[var(--border)]" />
+      );
+      i += 1;
+      continue;
+    }
+
+    // Headings (# .. ####)
+    const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+    if (headingMatch) {
+      const level = headingMatch[1].length;
+      const content = headingMatch[2];
+      const sizeClass =
+        level === 1
+          ? 'text-[15px] font-extrabold'
+          : level === 2
+            ? 'text-[14px] font-bold'
+            : 'text-[13px] font-bold';
+      blocks.push(
+        <div
+          key={`h-${i}`}
+          className={`${sizeClass} text-amber-300 mt-1.5 mb-1 leading-snug`}
+        >
+          {renderInlineMarkdown(content)}
+        </div>
+      );
+      i += 1;
+      continue;
+    }
+
+    // Blockquote
+    if (trimmed.startsWith('>')) {
+      const quoteLines: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith('>')) {
+        quoteLines.push(lines[i].trim().replace(/^>\s?/, ''));
+        i += 1;
+      }
+      blocks.push(
+        <blockquote
+          key={`bq-${i}`}
+          className="my-1.5 ps-2.5 border-s-2 border-amber-400/70 opacity-90"
+        >
+          {renderInlineMarkdown(quoteLines.join(' '))}
+        </blockquote>
+      );
+      continue;
+    }
+
+    // Unordered list (- , * , • )
+    if (/^([-*•])\s+/.test(trimmed)) {
+      const items: string[] = [];
+      while (i < lines.length && /^([-*•])\s+/.test(lines[i].trim())) {
+        items.push(lines[i].trim().replace(/^([-*•])\s+/, ''));
+        i += 1;
+      }
+      blocks.push(
+        <ul key={`ul-${i}`} className="my-1 space-y-1 ps-1">
+          {items.map((item, idx) => (
+            <li key={idx} className="flex items-start gap-1.5">
+              <span className="text-amber-400 font-bold shrink-0">•</span>
+              <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                {renderInlineMarkdown(item)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      );
+      continue;
+    }
+
+    // Ordered list (1. , 2. , ...)
+    if (/^\d+[.)]\s+/.test(trimmed)) {
+      const items: { num: string; body: string }[] = [];
+      while (i < lines.length && /^\d+[.)]\s+/.test(lines[i].trim())) {
+        const m = lines[i].trim().match(/^(\d+[.)])\s+(.+)$/);
+        if (m) items.push({ num: m[1], body: m[2] });
+        i += 1;
+      }
+      blocks.push(
+        <ol key={`ol-${i}`} className="my-1 space-y-1 ps-1">
+          {items.map((item, idx) => (
+            <li key={idx} className="flex items-start gap-1.5">
+              <span className="text-amber-400 font-bold shrink-0">
+                {item.num}
+              </span>
+              <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                {renderInlineMarkdown(item.body)}
+              </span>
+            </li>
+          ))}
+        </ol>
+      );
+      continue;
+    }
+
+    // Normal paragraph lines
+    const paraLines: string[] = [];
+    while (
+      i < lines.length &&
+      lines[i].trim() !== '' &&
+      !lines[i].trim().startsWith('```') &&
+      !/^(#{1,4})\s+/.test(lines[i].trim()) &&
+      !lines[i].trim().startsWith('>') &&
+      !/^([-*•])\s+/.test(lines[i].trim()) &&
+      !/^\d+[.)]\s+/.test(lines[i].trim()) &&
+      !/^(-{3,}|\*{3,}|_{3,})$/.test(lines[i].trim())
+    ) {
+      paraLines.push(lines[i]);
+      i += 1;
+    }
+
+    blocks.push(
+      <p key={`p-${i}`} className="my-0.5 [overflow-wrap:anywhere]">
+        {paraLines.map((pLine, pIdx) => (
+          <React.Fragment key={pIdx}>
+            {renderInlineMarkdown(pLine)}
+            {pIdx < paraLines.length - 1 && <br />}
+          </React.Fragment>
+        ))}
+      </p>
+    );
+  }
+
+  return blocks;
 }
 
 export const StudentChatbot: React.FC = React.memo(() => {
@@ -34,39 +287,65 @@ export const StudentChatbot: React.FC = React.memo(() => {
       id: 'welcome_1',
       role: 'model',
       text: t('chatbotWelcome'),
-      timestamp: new Date().toLocaleTimeString(isFa ? 'fa-IR' : 'en-US', { hour: '2-digit', minute: '2-digit' })
-    }
+      timestamp: new Date().toLocaleTimeString(isFa ? 'fa-IR' : 'en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+    },
   ]);
 
   const messagesContainerRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  // Auto-scroll only the messages container to bottom on new message, open, or keyboard toggle
   const scrollToBottom = useCallback((smooth = true) => {
     const container = messagesContainerRef.current;
-    if (!container) return;
-    requestAnimationFrame(() => {
-      container.scrollTo({
-        top: container.scrollHeight,
-        behavior: smooth ? 'smooth' : 'auto',
+    if (container) {
+      requestAnimationFrame(() => {
+        if (smooth) {
+          container.scrollTo({
+            top: container.scrollHeight,
+            behavior: 'smooth',
+          });
+        } else {
+          container.scrollTop = container.scrollHeight;
+        }
+        messagesEndRef.current?.scrollIntoView({
+          behavior: smooth ? 'smooth' : 'auto',
+          block: 'end',
+        });
       });
-    });
+    }
   }, []);
 
+  // Scroll to bottom when opening, adding messages, loading, or toggling keyboard
   useEffect(() => {
     if (isOpen) {
-      scrollToBottom(messages.length > 1);
-      setTimeout(() => inputRef.current?.focus(), 150);
+      scrollToBottom(messages.length > 1 && !isKeyboardOpen);
     }
   }, [isOpen, messages.length, isLoading, isKeyboardOpen, scrollToBottom]);
 
-  // Suggested questions
+  // Autofocus only on desktop (>= 640px) with preventScroll
+  useEffect(() => {
+    if (
+      isOpen &&
+      typeof window !== 'undefined' &&
+      window.matchMedia('(min-width: 640px)').matches
+    ) {
+      const timer = setTimeout(() => {
+        inputRef.current?.focus({ preventScroll: true });
+      }, 150);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen]);
+
+  // Suggested questions from i18n t(...)
   const SUGGESTED_QUESTIONS = [
     t('chatbotSuggestion1'),
     t('chatbotSuggestion2'),
     t('chatbotSuggestion3'),
     t('chatbotSuggestion4'),
-  ];
+  ].slice(0, 5);
 
   const handleSendMessage = async (textToSend?: string) => {
     const query = (textToSend || inputMessage).trim();
@@ -76,18 +355,24 @@ export const StudentChatbot: React.FC = React.memo(() => {
       id: Date.now().toString(),
       role: 'user',
       text: query,
-      timestamp: new Date().toLocaleTimeString(isFa ? 'fa-IR' : 'en-US', { hour: '2-digit', minute: '2-digit' })
+      timestamp: new Date().toLocaleTimeString(isFa ? 'fa-IR' : 'en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
     };
 
-    setMessages(prev => [...prev, userMsg]);
+    setMessages((prev) => [...prev, userMsg]);
     setInputMessage('');
     setIsLoading(true);
-    scrollToBottom();
+    scrollToBottom(true);
 
     try {
-      const apiMessages = [...messages.filter(m => m.id !== 'welcome_1'), userMsg].map(m => ({
+      const apiMessages = [
+        ...messages.filter((m) => m.id !== 'welcome_1'),
+        userMsg,
+      ].map((m) => ({
         role: m.role,
-        text: m.text
+        text: m.text,
       }));
 
       const response = await fetch('/api/chat', {
@@ -95,22 +380,28 @@ export const StudentChatbot: React.FC = React.memo(() => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           messages: apiMessages,
-          language
-        })
+          language,
+        }),
       });
 
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        const serverMsg = typeof data?.message === 'string' && data.message.trim() ? data.message : t('chatbotError');
+        const serverMsg =
+          typeof data?.message === 'string' && data.message.trim()
+            ? data.message
+            : t('chatbotError');
         const errorMsg: ChatMessage = {
           id: (Date.now() + 1).toString(),
           role: 'model',
           text: serverMsg,
-          timestamp: new Date().toLocaleTimeString(isFa ? 'fa-IR' : 'en-US', { hour: '2-digit', minute: '2-digit' })
+          timestamp: new Date().toLocaleTimeString(isFa ? 'fa-IR' : 'en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+          }),
         };
-        setMessages(prev => [...prev, errorMsg]);
-        scrollToBottom();
+        setMessages((prev) => [...prev, errorMsg]);
+        scrollToBottom(true);
         return;
       }
 
@@ -120,21 +411,27 @@ export const StudentChatbot: React.FC = React.memo(() => {
         id: (Date.now() + 1).toString(),
         role: 'model',
         text: replyText,
-        timestamp: new Date().toLocaleTimeString(isFa ? 'fa-IR' : 'en-US', { hour: '2-digit', minute: '2-digit' })
+        timestamp: new Date().toLocaleTimeString(isFa ? 'fa-IR' : 'en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
       };
 
-      setMessages(prev => [...prev, botMsg]);
-      scrollToBottom();
+      setMessages((prev) => [...prev, botMsg]);
+      scrollToBottom(true);
     } catch (err) {
       console.error('Failed to communicate with Gemini chatbot:', err);
       const errorMsg: ChatMessage = {
         id: (Date.now() + 1).toString(),
         role: 'model',
         text: t('chatbotError'),
-        timestamp: new Date().toLocaleTimeString(isFa ? 'fa-IR' : 'en-US', { hour: '2-digit', minute: '2-digit' })
+        timestamp: new Date().toLocaleTimeString(isFa ? 'fa-IR' : 'en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
       };
-      setMessages(prev => [...prev, errorMsg]);
-      scrollToBottom();
+      setMessages((prev) => [...prev, errorMsg]);
+      scrollToBottom(true);
     } finally {
       setIsLoading(false);
     }
@@ -146,46 +443,22 @@ export const StudentChatbot: React.FC = React.memo(() => {
         id: Date.now().toString(),
         role: 'model',
         text: t('chatbotWelcome'),
-        timestamp: new Date().toLocaleTimeString(isFa ? 'fa-IR' : 'en-US', { hour: '2-digit', minute: '2-digit' })
-      }
+        timestamp: new Date().toLocaleTimeString(isFa ? 'fa-IR' : 'en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
+      },
     ]);
-  };
-
-  const renderFormattedText = (text: string) => {
-    const lines = text.split('\n');
-    return lines.map((line, idx) => {
-      const parts = line.split(/(\*\*.*?\*\*)/g);
-      const renderedParts = parts.map((part, pIdx) => {
-        if (part.startsWith('**') && part.endsWith('**')) {
-          return <strong key={pIdx} className="font-bold text-amber-300">{part.slice(2, -2)}</strong>;
-        }
-        return part;
-      });
-
-      if (line.trim().startsWith('- ') || line.trim().startsWith('* ')) {
-        return (
-          <div key={idx} className="flex items-start gap-1.5 my-1 ps-2">
-            <span className="text-amber-400 font-bold">•</span>
-            <span>{renderedParts}</span>
-          </div>
-        );
-      }
-
-      return (
-        <React.Fragment key={idx}>
-          {renderedParts}
-          {idx < lines.length - 1 && <br />}
-        </React.Fragment>
-      );
-    });
   };
 
   return (
     <>
-      {/* FLOATING ACTION BUTTON (FAB) - shown only when no layer is open and keyboard is closed */}
+      {/* FLOATING ACTION BUTTON (FAB) */}
       {activeLayer === 'none' && !isKeyboardOpen && (
-        <div 
-          className={`fixed z-[var(--z-fab)] bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] ${isFa ? 'left-3 sm:left-6' : 'right-3 sm:right-6'} will-change-transform [transform:translateZ(0)]`}
+        <div
+          className={`fixed z-[var(--z-fab)] bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] ${
+            isFa ? 'left-3 sm:left-6' : 'right-3 sm:right-6'
+          } will-change-transform [transform:translateZ(0)]`}
           dir={isFa ? 'rtl' : 'ltr'}
         >
           <motion.button
@@ -208,7 +481,7 @@ export const StudentChatbot: React.FC = React.memo(() => {
       <AnimatePresence>
         {isOpen && (
           <>
-            {/* Independent Backdrop Overlay */}
+            {/* Fullscreen Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -234,10 +507,13 @@ export const StudentChatbot: React.FC = React.memo(() => {
               {/* Top Decorative Bar */}
               <div className="h-[3px] bg-[image:var(--chat-topbar-bg)] w-full shrink-0" />
 
-              {/* CHAT HEADER (fixed compact ~56px) */}
-              <div className="h-[53px] min-h-[53px] px-2.5 sm:px-3.5 bg-[var(--surface-chat-header)] border-b border-[var(--border)] flex items-center justify-between gap-2 shrink-0">
+              {/* الف) CHAT HEADER (flex: 0 0 auto) */}
+              <div
+                data-chatbot-header
+                className="h-[52px] min-h-[52px] px-2.5 sm:px-3.5 bg-[var(--surface-chat-header)] border-b border-[var(--border)] flex items-center justify-between gap-2 flex-[0_0_auto]"
+              >
                 <div className="flex items-center gap-2 min-w-0 flex-1">
-                  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--status-amber-bg)] border border-[var(--status-amber-border)] flex items-center justify-center text-[var(--status-amber-text)] shrink-0 shadow-inner">
+                  <div className="w-8 h-8 rounded-xl bg-[var(--status-amber-bg)] border border-[var(--status-amber-border)] flex items-center justify-center text-[var(--status-amber-text)] shrink-0 shadow-inner">
                     <Sparkles className="w-4 h-4 animate-pulse" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -247,7 +523,12 @@ export const StudentChatbot: React.FC = React.memo(() => {
                         Gemini
                       </span>
                     </h3>
-                    <p className="text-[10px] text-[var(--text-2)] truncate leading-tight mt-0.5">{t('chatbotSubtitle')}</p>
+                    <p
+                      data-chatbot-subtitle
+                      className="text-[10px] text-[var(--text-2)] truncate leading-tight mt-0.5"
+                    >
+                      {t('chatbotSubtitle')}
+                    </p>
                   </div>
                 </div>
 
@@ -255,7 +536,8 @@ export const StudentChatbot: React.FC = React.memo(() => {
                   <button
                     type="button"
                     onClick={handleClearHistory}
-                    className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-rose-400 hover:bg-white/5 transition-colors cursor-pointer"
+                    className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center text-[var(--text-muted)] hover:text-rose-400 hover:bg-white/5 transition-colors cursor-pointer"
+                    aria-label={t('chatbotClearHistory')}
                     title={t('chatbotClearHistory')}
                   >
                     <Trash2 className="w-4 h-4" />
@@ -265,7 +547,7 @@ export const StudentChatbot: React.FC = React.memo(() => {
                     type="button"
                     onClick={closeChat}
                     aria-label="بستن"
-                    className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-white/5 transition-colors cursor-pointer"
+                    className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-white/5 transition-colors cursor-pointer"
                     title={t('close')}
                   >
                     <X className="w-4 h-4" />
@@ -273,13 +555,37 @@ export const StudentChatbot: React.FC = React.memo(() => {
                 </div>
               </div>
 
-              {/* CHAT THREAD MESSAGES (flex: 1, min-height: 0, overflow-y: auto) */}
+              {/* ب) SUGGESTED QUESTIONS BAR (Directly below header, flex: 0 0 auto, 48px) */}
+              {messages.length <= 3 && !isLoading && (
+                <div
+                  data-chatbot-suggestions
+                  aria-label={t('chatbotQuickQuestions')}
+                  className="bg-[var(--surface-chat-header)] border-b border-[var(--border)] flex-[0_0_auto] flex items-center"
+                >
+                  <div className="flex flex-nowrap items-center overflow-x-auto gap-2 no-scrollbar whitespace-nowrap overscroll-x-contain w-full">
+                    <span className="inline-flex items-center text-amber-400 shrink-0">
+                      <HelpCircle className="w-3.5 h-3.5 shrink-0" />
+                    </span>
+                    {SUGGESTED_QUESTIONS.map((q, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        data-compact-chip
+                        onClick={() => handleSendMessage(q)}
+                        className="rounded-lg bg-[var(--chat-bot-bg)] hover:bg-[var(--surface-hover)] border border-[var(--border)] text-[13px] leading-none text-[var(--text-2)] hover:text-[var(--text)] transition-colors cursor-pointer shrink-0 inline-flex items-center whitespace-nowrap"
+                      >
+                        {q}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* ج) MESSAGES AREA (flex: 1 1 auto, min-height: 0, overflow-y: auto) */}
               <div
                 ref={messagesContainerRef}
                 data-chatbot-messages
-                className={`flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-2.5 sm:p-3 space-y-2 custom-scrollbar bg-[var(--chat-window-bg)] ${
-                  !isKeyboardOpen ? 'min-h-[140px]' : ''
-                }`}
+                className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain p-2.5 sm:p-3 space-y-2.5 custom-scrollbar bg-[var(--chat-window-bg)]"
               >
                 {messages.map((msg) => {
                   const isUser = msg.role === 'user';
@@ -289,26 +595,47 @@ export const StudentChatbot: React.FC = React.memo(() => {
                       key={msg.id}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className={`flex items-start gap-2 min-w-0 ${isUser ? 'flex-row-reverse' : 'flex-row'}`}
+                      className={`flex items-start gap-2 min-w-0 ${
+                        isUser ? 'flex-row-reverse' : 'flex-row'
+                      }`}
                     >
-                      <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border ${
-                        isUser
-                          ? 'bg-[var(--status-info-bg)] border-[var(--status-info-border)] text-[var(--accent)]'
-                          : 'bg-[var(--chat-bot-bg)] border-[var(--chat-bot-border)] text-amber-400'
-                      }`}>
-                        {isUser ? <User className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
+                      <div
+                        className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border ${
+                          isUser
+                            ? 'bg-[var(--status-info-bg)] border-[var(--status-info-border)] text-[var(--accent)]'
+                            : 'bg-[var(--chat-bot-bg)] border-[var(--chat-bot-border)] text-amber-400'
+                        }`}
+                      >
+                        {isUser ? (
+                          <User className="w-3.5 h-3.5" />
+                        ) : (
+                          <Bot className="w-3.5 h-3.5" />
+                        )}
                       </div>
 
-                      <div className={`max-w-[82%] min-w-0 rounded-xl p-2 sm:p-2.5 text-xs leading-relaxed break-words [overflow-wrap:anywhere] ${
-                        isUser
-                          ? 'chat-user-bubble bg-[image:var(--chat-user-bg)] border border-[var(--chat-user-border)] text-[var(--chat-user-text)] rounded-tr-none'
-                          : 'bg-[var(--chat-bot-bg)] border border-[var(--chat-bot-border)] text-[var(--chat-bot-text)] rounded-tl-none shadow-sm'
-                      }`}>
-                        <div className="whitespace-pre-wrap">
-                          {renderFormattedText(msg.text)}
+                      <div
+                        data-chatbot-message-bubble
+                        className={`max-w-[85%] min-w-0 rounded-xl p-2.5 text-[13px] leading-relaxed break-words [overflow-wrap:anywhere] ${
+                          isUser
+                            ? 'chat-user-bubble bg-[image:var(--chat-user-bg)] border border-[var(--chat-user-border)] text-[var(--chat-user-text)] rounded-tr-none'
+                            : 'bg-[var(--chat-bot-bg)] border border-[var(--chat-bot-border)] text-[var(--chat-bot-text)] rounded-tl-none shadow-sm'
+                        }`}
+                      >
+                        <div className="[overflow-wrap:anywhere]">
+                          {isUser ? (
+                            <span className="whitespace-pre-wrap">
+                              {msg.text}
+                            </span>
+                          ) : (
+                            renderMarkdownBlocks(msg.text)
+                          )}
                         </div>
 
-                        <div className={`text-[9px] opacity-75 mt-1 flex items-center ${isUser ? 'justify-start' : 'justify-end'}`}>
+                        <div
+                          className={`text-[10px] opacity-75 mt-1 flex items-center ${
+                            isUser ? 'justify-start' : 'justify-end'
+                          }`}
+                        >
                           <span>{msg.timestamp}</span>
                         </div>
                       </div>
@@ -332,63 +659,61 @@ export const StudentChatbot: React.FC = React.memo(() => {
                     </div>
                   </motion.div>
                 )}
+
+                <div ref={messagesEndRef} />
               </div>
 
-              {/* SUGGESTED QUESTIONS PILLS - single compact horizontal row, hidden when keyboard is open */}
-              {messages.length <= 3 && !isLoading && !isKeyboardOpen && (
-                <div
-                  data-chatbot-suggestions
-                  aria-label={t('chatbotQuickQuestions')}
-                  className="px-2 py-1.5 bg-[var(--surface-chat-header)] border-t border-[var(--border)] shrink-0"
-                >
-                  <div className="flex items-center overflow-x-auto gap-1.5 no-scrollbar whitespace-nowrap">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-400 shrink-0 pe-0.5">
-                      <HelpCircle className="w-3 h-3 shrink-0" />
-                    </span>
-                    {SUGGESTED_QUESTIONS.map((q, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        data-compact-chip
-                        onClick={() => handleSendMessage(q)}
-                        className="h-[26px] px-2.5 py-1 rounded-lg bg-[var(--chat-bot-bg)] hover:bg-[var(--surface-hover)] border border-[var(--border)] text-[11px] leading-none text-[var(--text-2)] hover:text-[var(--text)] transition-all cursor-pointer shrink-0 flex items-center"
-                      >
-                        {q}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* CHAT INPUT AREA (fixed compact ~52px, flex-shrink: 0) */}
+              {/* د) INPUT BAR (flex: 0 0 auto, min-height: 52px, safe-area-inset-bottom) */}
               <form
+                data-chatbot-form
                 onSubmit={(e) => {
                   e.preventDefault();
                   handleSendMessage();
                 }}
-                className="min-h-[52px] px-[8px] py-[7px] pb-[calc(7px+env(safe-area-inset-bottom,0px))] sm:px-2.5 sm:py-[7px] sm:pb-[calc(7px+env(safe-area-inset-bottom,0px))] bg-[var(--surface-chat-header)] border-t border-[var(--border)] flex items-center gap-2 shrink-0"
+                className="min-h-[52px] px-2.5 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom,0px))] bg-[var(--surface-chat-header)] border-t border-[var(--border)] flex items-center gap-2 flex-[0_0_auto]"
               >
-                <input
+                <textarea
                   ref={inputRef}
-                  type="text"
+                  rows={1}
+                  autoComplete="off"
+                  enterKeyHint="send"
                   value={inputMessage}
                   onChange={(e) => setInputMessage(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (
+                      e.key === 'Enter' &&
+                      !e.shiftKey &&
+                      !e.nativeEvent.isComposing
+                    ) {
+                      e.preventDefault();
+                      handleSendMessage();
+                    }
+                  }}
                   placeholder={t('chatbotInputPlaceholder')}
                   disabled={isLoading}
-                  onFocus={() => setTimeout(() => scrollToBottom(false), 250)}
-                  className="flex-1 h-[38px] bg-[var(--input-bg)] border border-[var(--input-border)] rounded-xl px-3 py-1.5 text-xs sm:text-sm text-[var(--input-text)] placeholder-[var(--input-placeholder)] focus:outline-none focus:border-[var(--accent)] transition-colors min-w-0"
+                  onFocus={() => {
+                    scrollToBottom(false);
+                    setTimeout(() => scrollToBottom(false), 150);
+                    setTimeout(() => scrollToBottom(false), 350);
+                  }}
+                  className="flex-1 bg-[var(--input-bg)] border border-[var(--input-border)] rounded-xl px-3 py-2 text-[16px] leading-[1.35] text-[var(--input-text)] placeholder-[var(--input-placeholder)] focus:outline-none focus:border-[var(--accent)] transition-colors min-w-0 resize-none"
                 />
 
                 <button
                   type="submit"
                   disabled={!inputMessage.trim() || isLoading}
-                  className={`w-[38px] h-[38px] rounded-xl flex items-center justify-center font-bold transition-all shrink-0 cursor-pointer ${
+                  aria-label={t('send')}
+                  className={`w-10 h-10 min-w-[40px] min-h-[40px] rounded-xl flex items-center justify-center font-bold transition-all shrink-0 cursor-pointer ${
                     inputMessage.trim() && !isLoading
                       ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white hover:scale-105 active:scale-95 shadow-md shadow-amber-500/20'
                       : 'bg-slate-700/50 text-slate-500 cursor-not-allowed'
                   }`}
                 >
-                  {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                  {isLoading ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Send className="w-4 h-4" />
+                  )}
                 </button>
               </form>
             </motion.div>

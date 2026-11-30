@@ -118,13 +118,13 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
       <div
         aria-hidden="true"
         className={`fixed inset-y-0 left-0 right-0 w-full mx-auto pointer-events-none z-[1] backdrop-blur-xl transition-all duration-300 [transform:translateZ(0)] [contain:strict] ${
-          isCompactFrame ? 'max-w-[380px]' : 'max-w-none'
+          isCompactFrame ? 'mobile-frame-width' : 'max-w-none'
         }`}
       />
 
       {/* Main Layout Container */}
       <div className={`w-full mx-auto bg-[image:var(--bg-page-dashboard-overlay)] flex flex-col min-h-[var(--vvh,100dvh)] relative z-10 transition-all duration-300 ${
-        isCompactFrame ? 'max-w-[380px] border-x border-[var(--border)] shadow-2xl' : 'max-w-none'
+        isCompactFrame ? 'mobile-frame-width mobile-frame-shell border-x border-[var(--border)] shadow-2xl' : 'max-w-none'
       }`}>
 
         {/* Top Header Bar */}
@@ -132,7 +132,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
 
         {/* Main Body */}
         <main className={`flex-1 flex flex-col gap-2.5 sm:gap-6 ${
-          isCompactFrame ? 'p-[12px] pt-[10px]' : 'p-[12px] sm:p-6 md:p-8 pt-[10px] sm:pt-8 max-w-6xl w-full mx-auto'
+          isCompactFrame ? 'p-[12px]' : 'p-[12px] sm:p-6 md:p-8 pt-[10px] sm:pt-8 max-w-6xl w-full mx-auto'
         }`}>
 
           {/* Navigation bar to return to login or home if needed */}

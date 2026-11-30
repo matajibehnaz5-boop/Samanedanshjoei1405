@@ -62,14 +62,14 @@ const DashboardContent: React.FC = React.memo(() => {
       <div
         aria-hidden="true"
         className={`fixed inset-y-0 left-0 right-0 mx-auto w-full pointer-events-none z-[1] backdrop-blur-xl transition-all duration-300 [transform:translateZ(0)] [contain:strict] ${
-          isCompactFrame ? 'max-w-[380px]' : 'max-w-none'
+          isCompactFrame ? 'mobile-frame-width' : 'max-w-none'
         }`}
       />
 
       {/* Main Layout Container */}
       <div className={`w-full transition-all duration-300 flex flex-col min-h-[var(--vvh,100dvh)] relative z-10 ${
         isCompactFrame 
-          ? 'max-w-[380px] mx-auto border-x border-[var(--border)] shadow-2xl bg-[image:var(--bg-page-login-overlay-compact)]' 
+          ? 'mobile-frame-width mobile-frame-shell mx-auto border-x border-[var(--border)] shadow-2xl bg-[image:var(--bg-page-login-overlay-compact)]' 
           : 'max-w-none bg-[image:var(--bg-page-login-overlay)]'
       }`}>
 
@@ -77,7 +77,9 @@ const DashboardContent: React.FC = React.memo(() => {
         <HeaderBar />
 
         {/* Main Body with clean vertically centered layout */}
-        <main className="flex-1 px-3 sm:px-6 pt-[12vh] sm:pt-4 pb-2 sm:pb-3 flex flex-col justify-start sm:justify-center items-center">
+        <main className={`flex-1 flex flex-col justify-start sm:justify-center items-center ${
+          isCompactFrame ? 'p-[12px]' : 'px-3 sm:px-6 pt-[12vh] sm:pt-4 pb-2 sm:pb-3'
+        }`}>
           {/* Main Dashboard Card (Optional / Empty) */}
           <MainDashboardCard />
 

@@ -280,7 +280,7 @@ export const HeaderBar: React.FC = React.memo(() => {
 
   return (
     <header className="w-full bg-[image:var(--header-bg)] border-b border-[var(--header-border)] shadow-[var(--header-shadow)] relative z-[var(--z-header)]">
-      <div className={`${isCompactFrame ? 'max-w-[380px]' : 'max-w-full sm:px-8'} mx-auto px-[6px] sm:px-6 h-[52px] sm:h-15 flex items-center justify-between gap-[4px] sm:gap-2.5 text-[var(--text)] relative transition-all duration-300`}>
+      <div className={`${isCompactFrame ? 'mobile-frame-width mobile-frame-shell px-[12px] py-[6px] min-h-[56px]' : 'max-w-full px-[6px] sm:px-8 h-[52px] sm:h-15'} mx-auto flex items-center justify-between gap-[4px] sm:gap-2.5 text-[var(--text)] relative transition-all duration-300`}>
         
         {/* Right Side (RTL Start): Hamburger Menu Button (☰) + Title + Status Dot */}
         <div className="flex items-center gap-[4px] sm:gap-2.5 flex-1 min-w-0">

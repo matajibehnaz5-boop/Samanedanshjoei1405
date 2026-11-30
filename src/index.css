@@ -22,6 +22,7 @@
     /* Global Viewport & Unified Layer Z-Index System */
     --vvh: 100dvh;
     --vv-top: 0px;
+    --mobile-frame-width: 340px;
     --z-header: 40;
     --z-fab: 50;
     --z-chat: 60;
@@ -465,6 +466,7 @@
     background-color: var(--bg);
     color: var(--text);
     overflow-x: hidden;
+    overscroll-behavior: contain;
   }
 
   html.layer-scroll-lock,
@@ -708,26 +710,102 @@ textarea {
 /* Compact Student Chatbot Window & Keyboard-Open Layout */
 [data-chatbot-window] {
   position: fixed;
-  top: calc(var(--vv-top, 0px) + 72px);
-  left: 8px;
-  right: 8px;
+  top: calc(var(--vv-top, 0px) + 64px);
+  left: 12px;
+  right: 12px;
   bottom: auto;
-  height: min(520px, calc(var(--vvh, 100dvh) - 72px - 16px));
-  max-height: calc(var(--vvh, 100dvh) - 88px);
+  width: auto;
+  max-width: var(--mobile-frame-width);
+  margin-left: auto;
+  margin-right: auto;
+  height: min(480px, calc(var(--vvh, 100dvh) - 64px - 16px));
+  max-height: calc(var(--vvh, 100dvh) - 80px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: manipulation;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+[data-chatbot-header] {
+  flex: 0 0 auto;
+}
+
+[data-chatbot-suggestions] {
+  flex: 0 0 auto;
+  height: 48px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+[data-chatbot-suggestions] [data-compact-chip] {
+  flex-shrink: 0;
+  font-size: 13px;
+  padding: 6px 12px;
+  min-width: 40px;
+  min-height: 36px;
+  height: 36px;
+  white-space: nowrap;
+}
+
+[data-chatbot-messages] {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+[data-chatbot-message-bubble] {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+[data-chatbot-header] button,
+[data-chatbot-form] button {
+  min-width: 40px !important;
+  min-height: 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+[data-chatbot-form] {
+  flex: 0 0 auto;
+  min-height: 52px;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+}
+
+[data-chatbot-form] textarea {
+  font-size: 16px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 80px !important;
+  padding: 8px 12px !important;
+  line-height: 1.35 !important;
+  resize: none;
 }
 
 @media (min-width: 640px) {
   [data-chatbot-window] {
     position: fixed;
     top: calc(var(--vv-top, 0px) + 72px);
-    left: auto !important;
-    right: auto !important;
-    width: 380px;
+    left: auto;
+    right: auto;
+    margin-left: 0;
+    margin-right: 0;
+    width: var(--mobile-frame-width);
+    max-width: 100%;
+    height: min(540px, calc(var(--vvh, 100dvh) - 96px));
+    max-height: min(540px, calc(var(--vvh, 100dvh) - 96px));
   }
+
   [dir="rtl"] [data-chatbot-window] {
     left: 24px !important;
     right: auto !important;
   }
+
   [dir="ltr"] [data-chatbot-window] {
     right: 24px !important;
     left: auto !important;
@@ -735,10 +813,10 @@ textarea {
 }
 
 html.keyboard-open [data-chatbot-window] {
-  top: calc(var(--vv-top, 0px) + 8px) !important;
+  top: calc(var(--vv-top, 0px) + 64px) !important;
   bottom: auto !important;
-  height: calc(var(--vvh, 100dvh) - 16px) !important;
-  max-height: calc(var(--vvh, 100dvh) - 16px) !important;
+  height: calc(var(--vvh, 100dvh) - 72px) !important;
+  max-height: calc(var(--vvh, 100dvh) - 72px) !important;
 }
 
 html.keyboard-open [data-chatbot-suggestions] {
@@ -1510,3 +1588,42 @@ html.theme-light body :is(
 ) * {
   color: #FFFFFF !important;
 }
+
+/* Shared Mobile Frame Width & Safe Wrapping Rules */
+.mobile-frame-width {
+  width: var(--mobile-frame-width);
+  max-width: 100%;
+}
+
+.mobile-frame-shell {
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+
+.mobile-frame-shell > main {
+  padding: 12px !important;
+}
+
+.mobile-frame-shell h1,
+.mobile-frame-shell h2,
+.mobile-frame-shell h3,
+.mobile-frame-shell h4,
+.mobile-frame-shell p,
+.mobile-frame-shell span,
+.mobile-frame-shell a,
+.mobile-frame-shell button {
+  overflow-wrap: anywhere;
+}
+
+.mobile-frame-shell button:not([role="switch"]):not([data-compact-chip]) {
+  min-height: 40px;
+}
+
+.mobile-frame-shell .grid.grid-cols-2 {
+  gap: 10px !important;
+}
+
+.mobile-frame-shell .grid.grid-cols-2 > button {
+  padding: 12px !important;
+}
+
