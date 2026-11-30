@@ -295,50 +295,35 @@ export const HeaderBar: React.FC = React.memo(() => {
             <Menu strokeWidth={1.75} className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--text)] group-hover:text-[var(--menu-icon-alt)] transition-colors" />
           </motion.button>
 
-          {/* Title & Active Status Indicator Dot */}
-          {isAdminUser ? (
-            <button
-              type="button"
-              onClick={() => {
-                closeModal();
-                setCurrentPage('dashboard');
+          {/* Title & Active Status Indicator Dot (clickable home/dashboard return) */}
+          <button
+            type="button"
+            onClick={() => {
+              closeMenu();
+              closeModal();
+              setCurrentPage(isLoggedIn ? 'dashboard' : 'login');
+              if (isAdminUser) {
                 window.dispatchEvent(new CustomEvent('admin-overview-refresh'));
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="header-touch-target flex items-center gap-[6px] min-w-0 max-w-full h-[var(--header-btn)] text-start cursor-pointer hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg transition-opacity"
-              dir={language === 'fa' ? 'rtl' : 'ltr'}
-              title={language === 'fa' ? 'صفحه اصلی مدیریت' : 'Admin Home'}
-            >
-              <h1 className={`${isCompactFrame ? 'text-[12px]' : 'text-[12px] sm:text-[14px]'} font-bold text-[var(--text)] whitespace-nowrap truncate leading-[1.3]`}>
-                {language === 'fa' ? 'سامانه مدیریت دانشجویی' : 'Student Management System'}
-              </h1>
-              {settings.showOnlineStatus && (
-                <span
-                  role="status"
-                  aria-label={language === 'fa' ? 'آنلاین' : 'Online'}
-                  title={language === 'fa' ? 'سامانه آنلاین' : 'System Online'}
-                  className="header-status-dot"
-                />
-              )}
-            </button>
-          ) : (
-            <div
-              className="flex items-center gap-[6px] min-w-0 max-w-full"
-              dir={language === 'fa' ? 'rtl' : 'ltr'}
-            >
-              <h1 className={`${isCompactFrame ? 'text-[12px]' : 'text-[12px] sm:text-[14px]'} font-bold text-[var(--text)] whitespace-nowrap truncate leading-[1.3]`}>
-                {language === 'fa' ? 'سامانه مدیریت دانشجویی' : 'Student Management System'}
-              </h1>
-              {settings.showOnlineStatus && (
-                <span
-                  role="status"
-                  aria-label={language === 'fa' ? 'آنلاین' : 'Online'}
-                  title={language === 'fa' ? 'سامانه آنلاین' : 'System Online'}
-                  className="header-status-dot"
-                />
-              )}
-            </div>
-          )}
+              }
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            aria-label={language === 'fa' ? 'بازگشت به صفحه اصلی' : 'Go to home page'}
+            title={isAdminUser ? (language === 'fa' ? 'صفحه اصلی مدیریت' : 'Admin Home') : (language === 'fa' ? 'صفحه اصلی' : 'Home')}
+            className="header-touch-target flex items-center gap-[6px] min-w-0 max-w-full h-[var(--header-btn)] text-start cursor-pointer hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg transition-opacity"
+            dir={language === 'fa' ? 'rtl' : 'ltr'}
+          >
+            <h1 className={`${isCompactFrame ? 'text-[12px]' : 'text-[12px] sm:text-[14px]'} font-bold text-[var(--text)] whitespace-nowrap truncate leading-[1.3]`}>
+              {language === 'fa' ? 'سامانه مدیریت دانشجویی' : 'Student Management System'}
+            </h1>
+            {settings.showOnlineStatus && (
+              <span
+                role="status"
+                aria-label={language === 'fa' ? 'آنلاین' : 'Online'}
+                title={language === 'fa' ? 'سامانه آنلاین' : 'System Online'}
+                className="header-status-dot"
+              />
+            )}
+          </button>
         </div>
 
         {/* End Side: Notification Bell (🔔), Language Switcher (FA/EN) */}
@@ -877,29 +862,6 @@ export const HeaderBar: React.FC = React.memo(() => {
                           <span className={`text-[11px] sm:text-xs font-semibold group-hover:underline shrink-0 ${activeModal === 'profile' ? 'text-[var(--menu-active-text)]' : 'text-[var(--menu-icon)]'}`}>مشاهده</span>
                         </button>
                       )}
-
-                      <button
-                        onClick={() => {
-                          setActiveModal('analytics');
-                        }}
-                        className={`w-full flex items-center gap-2 sm:gap-3.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl border transition-all text-xs sm:text-sm font-bold text-right cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-sm ${
-                          activeModal === 'analytics'
-                            ? 'bg-[var(--menu-active-bg)] text-[var(--menu-active-text)] border-[var(--menu-active-bg)]'
-                            : 'bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] text-[var(--menu-text)] border-[var(--menu-border)] hover:border-[var(--accent)]'
-                        }`}
-                      >
-                        <div className={`p-1.5 sm:p-2.5 rounded-xl border group-hover:scale-105 transition-transform shrink-0 ${
-                          activeModal === 'analytics'
-                            ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
-                            : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
-                        }`}>
-                          <LayoutDashboard className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
-                        </div>
-                        <div className="flex flex-col min-w-0 flex-1">
-                          <span className="leading-snug break-words">داشبورد</span>
-                          <span className={`text-[11px] sm:text-xs font-normal leading-snug break-words ${activeModal === 'analytics' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>نمای کلی و برنامه‌ها</span>
-                        </div>
-                      </button>
 
                       <button
                         onClick={() => {
