@@ -23,8 +23,8 @@
     --vvh: 100dvh;
     --vv-top: 0px;
     --mobile-frame-width: 340px;
-    --icon-sm: 14px;
-    --avatar-size: 20px;
+    --header-btn: 26px;
+    --icon-sm: 13px;
     --text-xs: 12px;
     --text-xs--line-height: 1.45;
     --text-sm: 13px;
@@ -536,13 +536,6 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
 select,
 textarea {
   font-size: 16px !important;
-}
-
-@media (min-width: 640px) {
-  :root {
-    --icon-sm: 16px;
-    --avatar-size: 22px;
-  }
 }
 
 @media (max-width: 639px) {
@@ -1562,10 +1555,19 @@ html.theme-light body :is(
 }
 
 .mobile-frame-shell {
-  --icon-sm: 14px;
-  --avatar-size: 20px;
   overflow-x: hidden;
   overflow-wrap: anywhere;
+}
+
+/* Header invisible >=32x32 touch target around compact 26px buttons */
+.header-touch-target {
+  position: relative;
+}
+
+.header-touch-target::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
 }
 
 /* Header Online Status Indicator Dot */

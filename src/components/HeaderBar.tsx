@@ -283,14 +283,14 @@ export const HeaderBar: React.FC = React.memo(() => {
         
         {/* Start Side: Hamburger Menu Button (☰) + Title + Status Dot */}
         <div className="flex items-center gap-[6px] flex-1 min-w-0">
-          {/* Menu Button (☰) */}
+          {/* Menu Button (☰): 26x26px visual, >=32x32px touch area, 13px icon */}
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={openMenu}
             aria-label={t('topMenu')}
             title={t('topMenu')}
-            className="w-[34px] h-[34px] min-w-[34px] min-h-[34px] rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center justify-center transition-all cursor-pointer shadow-sm group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="header-touch-target w-[var(--header-btn)] h-[var(--header-btn)] rounded-[7px] bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center justify-center transition-all cursor-pointer shadow-sm group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             <Menu strokeWidth={1.75} className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--text)] group-hover:text-[var(--menu-icon-alt)] transition-colors" />
           </motion.button>
@@ -305,7 +305,7 @@ export const HeaderBar: React.FC = React.memo(() => {
                 window.dispatchEvent(new CustomEvent('admin-overview-refresh'));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="flex items-center gap-[6px] min-w-0 max-w-full min-h-[34px] h-[34px] text-start cursor-pointer hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg transition-opacity"
+              className="header-touch-target flex items-center gap-[6px] min-w-0 max-w-full h-[var(--header-btn)] text-start cursor-pointer hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg transition-opacity"
               dir={language === 'fa' ? 'rtl' : 'ltr'}
               title={language === 'fa' ? 'صفحه اصلی مدیریت' : 'Admin Home'}
             >
@@ -341,21 +341,9 @@ export const HeaderBar: React.FC = React.memo(() => {
           )}
         </div>
 
-        {/* End Side: User Avatar, Notification Bell (🔔), Language Switcher (FA/EN) */}
+        {/* End Side: Notification Bell (🔔), Language Switcher (FA/EN) */}
         <div className="flex items-center gap-[6px] shrink-0" dir="ltr">
-          {/* User Avatar Button (20px mobile / 22px desktop inside 34x34px touch target) */}
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setActiveModal('profile')}
-            aria-label={language === 'fa' ? 'مشخصات فردی' : 'User Profile'}
-            title={language === 'fa' ? 'مشخصات فردی' : 'User Profile'}
-            className="flex w-[34px] h-[34px] min-w-[34px] min-h-[34px] items-center justify-center cursor-pointer transition-transform shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-          >
-            <UserAvatar size="xs" />
-          </motion.button>
-
-          {/* Notification Bell Button (🔔) */}
+          {/* Notification Bell Button (🔔): 26x26px visual, >=32x32px touch area, 13px icon, 13x13px badge */}
           <motion.button
             ref={bellButtonRef}
             whileHover={{ scale: 1.05 }}
@@ -363,27 +351,27 @@ export const HeaderBar: React.FC = React.memo(() => {
             onClick={isAdminUser ? handleToggleAdminNotifs : () => setActiveModal('notifications')}
             aria-label={language === 'fa' ? 'اعلانات' : 'Notifications'}
             title={language === 'fa' ? 'اعلانات و پیام‌ها' : 'Notifications'}
-            className="w-[34px] h-[34px] min-w-[34px] min-h-[34px] rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center justify-center transition-all cursor-pointer shadow-sm group shrink-0 relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="header-touch-target w-[var(--header-btn)] h-[var(--header-btn)] rounded-[7px] bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center justify-center transition-all cursor-pointer shadow-sm group shrink-0 relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             <Bell strokeWidth={1.75} className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--text)] group-hover:text-[var(--menu-icon-alt)] transition-colors" />
             {displayedBellCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 flex min-w-[15px] h-[15px] px-1 items-center justify-center rounded-full bg-[var(--menu-badge-bg)] text-[9px] font-extrabold text-[var(--menu-badge-text)] ring-1 sm:ring-2 ring-[var(--header-ring)]">
+              <span className="absolute -top-[4px] -right-[4px] flex w-[13px] h-[13px] min-w-[13px] items-center justify-center rounded-full bg-[var(--menu-badge-bg)] text-[8px] leading-none font-extrabold text-[var(--menu-badge-text)] ring-1 ring-[var(--header-ring)] pointer-events-none">
                 {displayedBellCount > 99 ? '99+' : displayedBellCount}
               </span>
             )}
           </motion.button>
 
-          {/* Language Switcher Button (FA / EN) */}
+          {/* Language Switcher Button (FA / EN): 26px height, 7px px, 10px font, 7px radius, >=32px touch height */}
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={toggleLanguage}
             title={language === 'fa' ? 'Switch to English' : 'تغییر به فارسی'}
-            className="min-w-[34px] min-h-[34px] h-[34px] px-1.5 sm:px-2 rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center gap-1 text-[11px] sm:text-[12px] font-bold transition-all cursor-pointer shadow-sm text-[var(--text)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="header-touch-target h-[var(--header-btn)] px-[7px] rounded-[7px] bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center gap-1 text-[10px] font-bold transition-all cursor-pointer shadow-sm text-[var(--text)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             <Globe strokeWidth={1.75} className={`${isCompactFrame ? 'hidden' : 'hidden sm:block'} w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--menu-icon-alt)] shrink-0`} />
             <span className={language === 'fa' ? 'text-[var(--header-lang-active)] font-extrabold' : 'text-[var(--header-lang-inactive)]'}>FA</span>
-            <span className="text-[var(--header-lang-sep)] text-[10px]">/</span>
+            <span className="text-[var(--header-lang-sep)] text-[9px]">/</span>
             <span className={language === 'en' ? 'text-[var(--header-lang-active)] font-extrabold' : 'text-[var(--header-lang-inactive)]'}>EN</span>
           </motion.button>
         </div>

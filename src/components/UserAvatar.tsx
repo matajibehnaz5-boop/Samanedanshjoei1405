@@ -42,9 +42,9 @@ export const UserAvatar: React.FC<UserAvatarProps> = React.memo(({
   // Compute size-specific styles
   const sizeMap = {
     xs: {
-      box: 'w-[var(--avatar-size)] h-[var(--avatar-size)] min-w-[var(--avatar-size)] min-h-[var(--avatar-size)]',
+      box: 'w-6 h-6 min-w-[24px] min-h-[24px]',
       text: 'text-[11px]',
-      icon: 'w-[var(--icon-sm)] h-[var(--icon-sm)]',
+      icon: 'w-4 h-4',
       uploadBtn: 'w-4 h-4 -bottom-1 -left-1 p-0.5',
       uploadIcon: 'w-2.5 h-2.5',
       status: 'w-2 h-2 -bottom-0.5 -right-0.5',
