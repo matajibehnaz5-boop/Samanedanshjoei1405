@@ -123,7 +123,7 @@ export const PracticeLoginCards: React.FC = React.memo(() => {
 
           {/* Icon container */}
           <div className="w-10 h-10 rounded-xl bg-[var(--login-icon-box-bg)] border border-[var(--login-icon-box-border)] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300 relative z-10">
-            <ShieldCheck className="w-5 h-5 text-[var(--login-sso-icon)] stroke-[2]" />
+            <ShieldCheck className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--login-sso-icon)] stroke-[2]" />
           </div>
 
           {/* Title & Subtitle */}
@@ -188,7 +188,7 @@ export const PracticeLoginCards: React.FC = React.memo(() => {
 
           {/* Icon container */}
           <div className="w-10 h-10 rounded-xl bg-[var(--login-icon-box-bg)] border border-[var(--login-icon-box-border)] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300 relative z-10">
-            <UserCheck className="w-5 h-5 text-[var(--login-form-icon)] stroke-[2]" />
+            <UserCheck className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--login-form-icon)] stroke-[2]" />
           </div>
 
           {/* Title & Subtitle */}
@@ -221,7 +221,7 @@ export const PracticeLoginCards: React.FC = React.memo(() => {
           onClick={() => setActiveModal('forgot_password')}
           className="min-h-[36px] px-2.5 py-1.5 rounded-lg text-[var(--link-color)] hover:text-[var(--link-hover)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-colors cursor-pointer flex items-center gap-1.5"
         >
-          <KeyRound className="w-4 h-4" />
+          <KeyRound className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
           <span>{language === 'fa' ? 'فراموشی رمز عبور؟' : 'Forgot Password?'}</span>
         </button>
 
@@ -232,7 +232,7 @@ export const PracticeLoginCards: React.FC = React.memo(() => {
           onClick={() => setActiveModal('login_guide')}
           className="min-h-[36px] px-2.5 py-1.5 rounded-lg text-[var(--link-color)] hover:text-[var(--link-hover)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-colors cursor-pointer flex items-center gap-1.5"
         >
-          <HelpCircle className="w-4 h-4" />
+          <HelpCircle className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
           <span>{language === 'fa' ? 'راهنمای ورود' : 'Login Guide'}</span>
         </button>
       </motion.div>

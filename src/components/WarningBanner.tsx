@@ -25,7 +25,7 @@ export const WarningBanner: React.FC = React.memo(() => {
           <div className="flex items-center gap-2.5 min-w-0 z-10">
             {/* ✨ Sparkles Icon Container */}
             <div className="w-9 h-9 bg-[var(--surface-2)] border border-[var(--border)] rounded-xl flex items-center justify-center shrink-0 shadow-md relative">
-              <Sparkles className="w-5 h-5 text-[var(--text)] stroke-[2] icon-white-glow drop-shadow-[0_0_8px_rgba(94,168,255,0.7)]" />
+              <Sparkles className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--text)] stroke-[2] icon-white-glow drop-shadow-[0_0_8px_rgba(94,168,255,0.7)]" />
               <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#35D07F] rounded-full animate-ping" />
               <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#35D07F] rounded-full" />
             </div>
@@ -57,7 +57,7 @@ export const WarningBanner: React.FC = React.memo(() => {
               aria-label="بستن اطلاعیه"
               className="w-9 h-9 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl text-[var(--text-2)] hover:text-[var(--text)] hover:bg-[var(--surface-glass-hover)] transition-colors cursor-pointer"
             >
-              <X className="w-5 h-5 stroke-[2] icon-white-glow" />
+              <X className="w-[var(--icon-sm)] h-[var(--icon-sm)] stroke-[2] icon-white-glow" />
             </button>
           </div>
         </motion.div>

@@ -3,7 +3,6 @@ import {
   Menu,
   X,
   LayoutDashboard,
-  TrendingUp,
   Settings,
   User,
   Globe,
@@ -280,10 +279,10 @@ export const HeaderBar: React.FC = React.memo(() => {
 
   return (
     <header className="w-full bg-[image:var(--header-bg)] border-b border-[var(--header-border)] shadow-[var(--header-shadow)] relative z-[var(--z-header)]">
-      <div className={`${isCompactFrame ? 'mobile-frame-width mobile-frame-shell px-[12px] h-[48px] max-h-[48px]' : 'max-w-[1100px] px-3 sm:px-5 h-[48px] max-h-[48px] sm:h-[52px] sm:max-h-[52px]'} mx-auto flex items-center justify-between gap-1.5 sm:gap-2.5 text-[var(--text)] relative transition-all duration-300`}>
+      <div className={`${isCompactFrame ? 'mobile-frame-width mobile-frame-shell px-[10px] h-[40px] max-h-[40px]' : 'max-w-[1100px] px-[10px] sm:px-[16px] h-[40px] max-h-[40px] sm:h-[44px] sm:max-h-[44px]'} mx-auto flex items-center justify-between gap-[6px] text-[var(--text)] relative transition-all duration-300`}>
         
         {/* Start Side: Hamburger Menu Button (☰) + Title + Status Dot */}
-        <div className="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0">
+        <div className="flex items-center gap-[6px] flex-1 min-w-0">
           {/* Menu Button (☰) */}
           <motion.button
             whileHover={{ scale: 1.05 }}
@@ -291,9 +290,9 @@ export const HeaderBar: React.FC = React.memo(() => {
             onClick={openMenu}
             aria-label={t('topMenu')}
             title={t('topMenu')}
-            className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center justify-center transition-all cursor-pointer shadow-sm group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="w-[34px] h-[34px] min-w-[34px] min-h-[34px] rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center justify-center transition-all cursor-pointer shadow-sm group shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            <Menu className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--text)] stroke-[2] group-hover:text-[var(--menu-icon-alt)] transition-colors" />
+            <Menu strokeWidth={1.75} className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--text)] group-hover:text-[var(--menu-icon-alt)] transition-colors" />
           </motion.button>
 
           {/* Title & Active Status Indicator Dot */}
@@ -306,11 +305,11 @@ export const HeaderBar: React.FC = React.memo(() => {
                 window.dispatchEvent(new CustomEvent('admin-overview-refresh'));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="flex items-center gap-[6px] min-w-0 max-w-full min-h-[36px] text-start cursor-pointer hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg transition-opacity"
+              className="flex items-center gap-[6px] min-w-0 max-w-full min-h-[34px] h-[34px] text-start cursor-pointer hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg transition-opacity"
               dir={language === 'fa' ? 'rtl' : 'ltr'}
               title={language === 'fa' ? 'صفحه اصلی مدیریت' : 'Admin Home'}
             >
-              <h1 className={`${isCompactFrame ? 'text-[14px]' : 'text-[14px] sm:text-[15px]'} font-bold text-[var(--text)] whitespace-nowrap truncate leading-none`}>
+              <h1 className={`${isCompactFrame ? 'text-[12px]' : 'text-[12px] sm:text-[14px]'} font-bold text-[var(--text)] whitespace-nowrap truncate leading-[1.3]`}>
                 {language === 'fa' ? 'سامانه مدیریت دانشجویی' : 'Student Management System'}
               </h1>
               {settings.showOnlineStatus && (
@@ -327,7 +326,7 @@ export const HeaderBar: React.FC = React.memo(() => {
               className="flex items-center gap-[6px] min-w-0 max-w-full"
               dir={language === 'fa' ? 'rtl' : 'ltr'}
             >
-              <h1 className={`${isCompactFrame ? 'text-[14px]' : 'text-[14px] sm:text-[15px]'} font-bold text-[var(--text)] whitespace-nowrap truncate leading-none`}>
+              <h1 className={`${isCompactFrame ? 'text-[12px]' : 'text-[12px] sm:text-[14px]'} font-bold text-[var(--text)] whitespace-nowrap truncate leading-[1.3]`}>
                 {language === 'fa' ? 'سامانه مدیریت دانشجویی' : 'Student Management System'}
               </h1>
               {settings.showOnlineStatus && (
@@ -343,15 +342,15 @@ export const HeaderBar: React.FC = React.memo(() => {
         </div>
 
         {/* End Side: User Avatar, Notification Bell (🔔), Language Switcher (FA/EN) */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0" dir="ltr">
-          {/* User Avatar Button (hidden on mobile < 640px & compact frame) */}
+        <div className="flex items-center gap-[6px] shrink-0" dir="ltr">
+          {/* User Avatar Button (20px mobile / 22px desktop inside 34x34px touch target) */}
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setActiveModal('profile')}
             aria-label={language === 'fa' ? 'مشخصات فردی' : 'User Profile'}
             title={language === 'fa' ? 'مشخصات فردی' : 'User Profile'}
-            className={`${isCompactFrame ? 'hidden' : 'hidden sm:flex'} min-w-[36px] min-h-[36px] items-center justify-center cursor-pointer transition-transform shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`}
+            className="flex w-[34px] h-[34px] min-w-[34px] min-h-[34px] items-center justify-center cursor-pointer transition-transform shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
             <UserAvatar size="xs" />
           </motion.button>
@@ -364,11 +363,11 @@ export const HeaderBar: React.FC = React.memo(() => {
             onClick={isAdminUser ? handleToggleAdminNotifs : () => setActiveModal('notifications')}
             aria-label={language === 'fa' ? 'اعلانات' : 'Notifications'}
             title={language === 'fa' ? 'اعلانات و پیام‌ها' : 'Notifications'}
-            className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center justify-center transition-all cursor-pointer shadow-sm group shrink-0 relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="w-[34px] h-[34px] min-w-[34px] min-h-[34px] rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center justify-center transition-all cursor-pointer shadow-sm group shrink-0 relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            <Bell className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--text)] stroke-[2] group-hover:text-[var(--menu-icon-alt)] transition-colors" />
+            <Bell strokeWidth={1.75} className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--text)] group-hover:text-[var(--menu-icon-alt)] transition-colors" />
             {displayedBellCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 flex min-w-[16px] h-4 px-1 items-center justify-center rounded-full bg-[var(--menu-badge-bg)] text-[10px] font-extrabold text-[var(--menu-badge-text)] ring-1 sm:ring-2 ring-[var(--header-ring)]">
+              <span className="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 flex min-w-[15px] h-[15px] px-1 items-center justify-center rounded-full bg-[var(--menu-badge-bg)] text-[9px] font-extrabold text-[var(--menu-badge-text)] ring-1 sm:ring-2 ring-[var(--header-ring)]">
                 {displayedBellCount > 99 ? '99+' : displayedBellCount}
               </span>
             )}
@@ -380,11 +379,11 @@ export const HeaderBar: React.FC = React.memo(() => {
             whileTap={{ scale: 0.95 }}
             onClick={toggleLanguage}
             title={language === 'fa' ? 'Switch to English' : 'تغییر به فارسی'}
-            className="min-w-[36px] min-h-[36px] h-9 px-2 rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center gap-1 text-[12px] font-bold transition-all cursor-pointer shadow-sm text-[var(--text)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="min-w-[34px] min-h-[34px] h-[34px] px-1.5 sm:px-2 rounded-lg bg-[var(--header-btn-bg)] hover:bg-[var(--header-btn-hover)] border border-[var(--header-btn-border)] flex items-center gap-1 text-[11px] sm:text-[12px] font-bold transition-all cursor-pointer shadow-sm text-[var(--text)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            <Globe className={`${isCompactFrame ? 'hidden' : 'hidden sm:block'} w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--menu-icon-alt)] shrink-0`} />
+            <Globe strokeWidth={1.75} className={`${isCompactFrame ? 'hidden' : 'hidden sm:block'} w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--menu-icon-alt)] shrink-0`} />
             <span className={language === 'fa' ? 'text-[var(--header-lang-active)] font-extrabold' : 'text-[var(--header-lang-inactive)]'}>FA</span>
-            <span className="text-[var(--header-lang-sep)] text-[11px]">/</span>
+            <span className="text-[var(--header-lang-sep)] text-[10px]">/</span>
             <span className={language === 'en' ? 'text-[var(--header-lang-active)] font-extrabold' : 'text-[var(--header-lang-inactive)]'}>EN</span>
           </motion.button>
         </div>
@@ -443,8 +442,8 @@ export const HeaderBar: React.FC = React.memo(() => {
               {/* Fixed Drawer Header */}
               <div className="shrink-0 px-3 sm:px-6 pt-[12px] pb-2.5 sm:pt-6 sm:pb-4 border-b border-[var(--menu-border)] flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] flex items-center justify-center shadow-sm shrink-0">
-                    <Menu className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--menu-icon)]" />
+                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] flex items-center justify-center shadow-sm shrink-0">
+                    <Menu className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--menu-icon)]" />
                   </div>
                   <h3 className="text-[14px] sm:text-base font-bold text-[var(--menu-text)] truncate">
                     {t('topMenu')}
@@ -453,9 +452,9 @@ export const HeaderBar: React.FC = React.memo(() => {
                 <button
                   onClick={closeMenu}
                   aria-label="بستن"
-                  className="min-w-[32px] min-h-[32px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-1.5 sm:p-2 rounded-xl hover:bg-[var(--menu-hover-bg)] text-[var(--menu-sub-text)] hover:text-[var(--menu-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-colors cursor-pointer shrink-0"
+                  className="min-w-[36px] min-h-[36px] flex items-center justify-center p-1.5 sm:p-2 rounded-xl hover:bg-[var(--menu-hover-bg)] text-[var(--menu-sub-text)] hover:text-[var(--menu-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-colors cursor-pointer shrink-0"
                 >
-                  <X className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <X className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                 </button>
               </div>
 
@@ -474,8 +473,8 @@ export const HeaderBar: React.FC = React.memo(() => {
                     className="w-full flex items-center justify-between gap-1.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] border border-[var(--menu-border)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-all cursor-pointer group shadow-sm"
                   >
                     <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-                      <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] flex items-center justify-center shrink-0">
-                        <User className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--menu-icon)]" />
+                      <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] flex items-center justify-center shrink-0">
+                        <User className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--menu-icon)]" />
                       </div>
                       <div className="flex flex-col text-start min-w-0 flex-1">
                         <span className="text-xs font-bold text-[var(--menu-text)] leading-snug break-words">
@@ -512,7 +511,7 @@ export const HeaderBar: React.FC = React.memo(() => {
                               ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                               : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                           }`}>
-                            <LayoutDashboard className="w-5 h-5" />
+                            <LayoutDashboard className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                           </div>
                           <div className="flex flex-col min-w-0 flex-1">
                             <span className="leading-snug break-words">کارتابل</span>
@@ -543,7 +542,7 @@ export const HeaderBar: React.FC = React.memo(() => {
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                         }`}>
-                          <FileText className="w-5 h-5" />
+                          <FileText className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                         </div>
                         <div className="flex flex-col min-w-0 flex-1">
                           <span className="leading-snug break-words">لیست پایان‌نامه‌ها</span>
@@ -568,7 +567,7 @@ export const HeaderBar: React.FC = React.memo(() => {
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                         }`}>
-                          <Users className="w-5 h-5" />
+                          <Users className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                         </div>
                         <div className="flex flex-col min-w-0 flex-1">
                           <span className="leading-snug break-words">ظرفیت اساتید</span>
@@ -593,7 +592,7 @@ export const HeaderBar: React.FC = React.memo(() => {
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                         }`}>
-                          <CalendarDays className="w-5 h-5" />
+                          <CalendarDays className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                         </div>
                         <div className="flex flex-col min-w-0 flex-1">
                           <span className="leading-snug break-words">جلسات دفاع</span>
@@ -610,7 +609,7 @@ export const HeaderBar: React.FC = React.memo(() => {
                         >
                           <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1">
                             <div className="p-1.5 sm:p-2.5 rounded-xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] text-[var(--menu-icon)] group-hover:scale-105 transition-transform shrink-0">
-                              <GraduationCap className="w-5 h-5" />
+                              <GraduationCap className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                             </div>
                             <div className="flex flex-col min-w-0 flex-1">
                               <span className="leading-snug break-words">امور آموزش</span>
@@ -663,7 +662,7 @@ export const HeaderBar: React.FC = React.memo(() => {
                         >
                           <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1">
                             <div className="p-1.5 sm:p-2.5 rounded-xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] text-[var(--menu-icon)] group-hover:scale-105 transition-transform shrink-0">
-                              <UserCheck className="w-5 h-5" />
+                              <UserCheck className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                             </div>
                             <div className="flex flex-col min-w-0 flex-1">
                               <span className="leading-snug break-words">امور اساتید</span>
@@ -716,7 +715,7 @@ export const HeaderBar: React.FC = React.memo(() => {
                         >
                           <div className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1">
                             <div className="p-1.5 sm:p-2.5 rounded-xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] text-[var(--menu-icon)] group-hover:scale-105 transition-transform shrink-0">
-                              <Contact className="w-5 h-5" />
+                              <Contact className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                             </div>
                             <div className="flex flex-col min-w-0 flex-1">
                               <span className="leading-snug break-words">امور دانشجویان</span>
@@ -777,7 +776,7 @@ export const HeaderBar: React.FC = React.memo(() => {
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                         }`}>
-                          <FolderKanban className="w-5 h-5" />
+                          <FolderKanban className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                         </div>
                         <div className="flex flex-col min-w-0 flex-1">
                           <span className="leading-snug break-words">امور پایان‌نامه‌ها</span>
@@ -802,7 +801,7 @@ export const HeaderBar: React.FC = React.memo(() => {
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                         }`}>
-                          <UserCog className="w-5 h-5" />
+                          <UserCog className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                         </div>
                         <div className="flex flex-col min-w-0 flex-1">
                           <span className="leading-snug break-words">کاربران</span>
@@ -827,7 +826,7 @@ export const HeaderBar: React.FC = React.memo(() => {
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon-muted)]'
                         }`}>
-                          <Settings className="w-5 h-5" />
+                          <Settings className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                         </div>
                         <div className="flex flex-col min-w-0 flex-1">
                           <span className="leading-snug break-words">تنظیمات</span>
@@ -852,7 +851,7 @@ export const HeaderBar: React.FC = React.memo(() => {
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                         }`}>
-                          <MessageSquare className="w-5 h-5" />
+                          <MessageSquare className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                         </div>
                         <div className="flex flex-col min-w-0 flex-1">
                           <span className="leading-snug break-words">پیام‌ها</span>
@@ -882,7 +881,6 @@ export const HeaderBar: React.FC = React.memo(() => {
                               </span>
                               {settings.showOnlineStatus && (
                                 <div className="flex items-center gap-1.5 mt-0.5">
-                                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                                   <span className={`text-[11px] sm:text-xs font-medium leading-snug break-words ${activeModal === 'profile' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>وضعیت: آنلاین</span>
                                 </div>
                               )}
@@ -907,26 +905,11 @@ export const HeaderBar: React.FC = React.memo(() => {
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon)]'
                         }`}>
-                          <LayoutDashboard className="w-5 h-5" />
+                          <LayoutDashboard className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                         </div>
                         <div className="flex flex-col min-w-0 flex-1">
                           <span className="leading-snug break-words">داشبورد</span>
                           <span className={`text-[11px] sm:text-xs font-normal leading-snug break-words ${activeModal === 'analytics' ? 'text-white/85' : 'text-[var(--menu-sub-text)]'}`}>نمای کلی و برنامه‌ها</span>
-                        </div>
-                      </button>
-
-                      <button
-                        onClick={() => {
-                          setActiveModal('analytics');
-                        }}
-                        className="w-full flex items-center gap-2 sm:gap-3.5 p-2 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[var(--menu-item-bg)] hover:bg-[var(--menu-hover-bg)] border border-[var(--menu-border)] hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] transition-all text-xs sm:text-sm font-bold text-[var(--menu-text)] text-right cursor-pointer group shadow-sm"
-                      >
-                        <div className="p-1.5 sm:p-2.5 rounded-xl bg-[var(--menu-icon-box-bg)] border border-[var(--menu-icon-box-border)] text-[var(--menu-icon-alt)] group-hover:scale-105 transition-transform shrink-0">
-                          <TrendingUp className="w-5 h-5" />
-                        </div>
-                        <div className="flex flex-col min-w-0 flex-1">
-                          <span className="leading-snug break-words">آمار تحصیلی</span>
-                          <span className="text-[11px] sm:text-xs font-normal text-[var(--menu-sub-text)] leading-snug break-words">گزارش‌ها و نمودارها</span>
                         </div>
                       </button>
 
@@ -945,7 +928,7 @@ export const HeaderBar: React.FC = React.memo(() => {
                             ? 'bg-white/20 border-white/30 text-[var(--menu-active-text)]'
                             : 'bg-[var(--menu-icon-box-bg)] border-[var(--menu-icon-box-border)] text-[var(--menu-icon-muted)]'
                         }`}>
-                          <Settings className="w-5 h-5" />
+                          <Settings className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                         </div>
                         <div className="flex flex-col min-w-0 flex-1">
                           <span className="leading-snug break-words">تنظیمات</span>

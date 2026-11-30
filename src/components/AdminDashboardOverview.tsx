@@ -201,7 +201,7 @@ export const AdminDashboardOverview: React.FC = React.memo(() => {
                 </span>
               </div>
               <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${card.iconBg}`}>
-                <IconComponent className="w-5 h-5" />
+                <IconComponent className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
               </div>
             </motion.div>
           );
@@ -221,7 +221,7 @@ export const AdminDashboardOverview: React.FC = React.memo(() => {
             <div className="flex items-center justify-between pb-2.5 mb-2.5 sm:pb-3 sm:mb-3 border-b border-[var(--border)] gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-9 h-9 rounded-xl bg-[var(--dash-indigo-bg)] border border-[var(--dash-indigo-border)] flex items-center justify-center text-[var(--dash-indigo-text)] shrink-0">
-                  <Clock className="w-5 h-5" />
+                  <Clock className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-[15px] font-bold text-[var(--text)] truncate">
@@ -240,7 +240,7 @@ export const AdminDashboardOverview: React.FC = React.memo(() => {
             <div className="space-y-2">
               <div className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] border border-[var(--border-subtle)] text-[13px] font-semibold text-[var(--text-strong)] flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <CheckCircle2 className="w-5 h-5 text-[var(--dash-indigo-text)] shrink-0" />
+                  <CheckCircle2 className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-indigo-text)] shrink-0" />
                   <span className="text-[13px] truncate">
                     {isFa ? 'درخواست‌های منتظر تأیید' : 'Requests pending approval'}
                   </span>
@@ -252,7 +252,7 @@ export const AdminDashboardOverview: React.FC = React.memo(() => {
 
               <div className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] border border-[var(--border-subtle)] text-[13px] font-semibold text-[var(--text-strong)] flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
-                  <MessageSquare className="w-5 h-5 text-[var(--dash-sky-text)] shrink-0" />
+                  <MessageSquare className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-sky-text)] shrink-0" />
                   <span className="text-[13px] truncate">
                     {isFa ? 'پیام‌های خوانده‌نشده' : 'Unread messages'}
                   </span>
@@ -276,7 +276,7 @@ export const AdminDashboardOverview: React.FC = React.memo(() => {
             <div className="flex items-center justify-between pb-2.5 mb-2.5 sm:pb-3 sm:mb-3 border-b border-[var(--border)] gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-9 h-9 rounded-xl bg-[var(--dash-sky-bg)] border border-[var(--dash-sky-border)] flex items-center justify-center text-[var(--dash-sky-text)] shrink-0">
-                  <CalendarDays className="w-5 h-5" />
+                  <CalendarDays className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                 </div>
                 <div className="min-w-0">
                   <h3 className="text-[15px] font-bold text-[var(--text)] truncate">
@@ -331,7 +331,7 @@ export const AdminDashboardOverview: React.FC = React.memo(() => {
           <div className="flex items-center justify-between pb-2.5 mb-2.5 sm:pb-3 sm:mb-3 border-b border-[var(--border)] gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-9 h-9 rounded-xl bg-[var(--dash-emerald-bg)] border border-[var(--dash-emerald-border)] flex items-center justify-center text-[var(--dash-emerald-text)] shrink-0">
-                <History className="w-5 h-5" />
+                <History className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
               </div>
               <div className="min-w-0">
                 <h3 className="text-[15px] font-bold text-[var(--text)] truncate">
@@ -363,7 +363,7 @@ export const AdminDashboardOverview: React.FC = React.memo(() => {
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${badge.cls}`}>
-                        <ActivityIcon className="w-4 h-4" />
+                        <ActivityIcon className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                       </div>
                       <div className="min-w-0">
                         <div className="text-[13px] font-bold text-[var(--text)] truncate">
@@ -395,7 +395,7 @@ export const AdminDashboardOverview: React.FC = React.memo(() => {
         <div className="flex items-center justify-between pb-2.5 mb-2.5 sm:pb-3 sm:mb-3 border-b border-[var(--border)] gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-[var(--dash-amber-bg)] border border-[var(--dash-amber-border)] flex items-center justify-center text-[var(--dash-amber-text)] shrink-0">
-              <Zap className="w-5 h-5" />
+              <Zap className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
             </div>
             <div className="min-w-0">
               <h3 className="text-[15px] font-bold text-[var(--text)] truncate">
@@ -414,7 +414,7 @@ export const AdminDashboardOverview: React.FC = React.memo(() => {
             onClick={() => setActiveModal('employee_register')}
             className="min-h-[38px] h-9 px-3 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-emerald-bg-hover)] border border-[var(--border)] hover:border-[var(--dash-emerald-border-hover)] text-[13px] font-bold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-center gap-1.5 transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            <Briefcase className="w-4 h-4 text-[var(--dash-emerald-text)] shrink-0" />
+            <Briefcase className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-emerald-text)] shrink-0" />
             <span className="truncate">{isFa ? '+ کارمند جدید' : '+ New Employee'}</span>
           </button>
 
@@ -423,7 +423,7 @@ export const AdminDashboardOverview: React.FC = React.memo(() => {
             onClick={() => setActiveModal('professor_register')}
             className="min-h-[38px] h-9 px-3 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-indigo-bg-hover)] border border-[var(--border)] hover:border-[var(--dash-indigo-border-hover)] text-[13px] font-bold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-center gap-1.5 transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            <UserCheck className="w-4 h-4 text-[var(--dash-indigo-text)] shrink-0" />
+            <UserCheck className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-indigo-text)] shrink-0" />
             <span className="truncate">{isFa ? '+ استاد جدید' : '+ New Professor'}</span>
           </button>
 
@@ -432,7 +432,7 @@ export const AdminDashboardOverview: React.FC = React.memo(() => {
             onClick={() => setActiveModal('student_register')}
             className="min-h-[38px] h-9 px-3 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-sky-bg-hover)] border border-[var(--border)] hover:border-[var(--dash-sky-border-hover)] text-[13px] font-bold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-center gap-1.5 transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            <UserPlus className="w-4 h-4 text-[var(--dash-sky-text)] shrink-0" />
+            <UserPlus className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-sky-text)] shrink-0" />
             <span className="truncate">{isFa ? '+ دانشجوی جدید' : '+ New Student'}</span>
           </button>
 
@@ -441,7 +441,7 @@ export const AdminDashboardOverview: React.FC = React.memo(() => {
             onClick={() => setActiveModal('edu_groups')}
             className="min-h-[38px] h-9 px-3 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-amber-bg-hover)] border border-[var(--border)] hover:border-[var(--dash-amber-border-hover)] text-[13px] font-bold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-center gap-1.5 transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           >
-            <Layers className="w-4 h-4 text-[var(--dash-amber-text)] shrink-0" />
+            <Layers className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-amber-text)] shrink-0" />
             <span className="truncate">{isFa ? '+ گروه آموزشی' : '+ Edu Group'}</span>
           </button>
         </div>

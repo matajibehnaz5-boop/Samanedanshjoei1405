@@ -122,11 +122,11 @@ export const AcademicCalendarWidget: React.FC = React.memo(() => {
   const getCategoryIcon = (category: CalendarEventCategory) => {
     switch (category) {
       case 'classes':
-        return <BookOpen className="w-5 h-5 text-[var(--dash-sky-text)] shrink-0" />;
+        return <BookOpen className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-sky-text)] shrink-0" />;
       case 'add_drop':
-        return <RefreshCw className="w-5 h-5 text-[var(--dash-indigo-text)] shrink-0" />;
+        return <RefreshCw className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-indigo-text)] shrink-0" />;
       case 'exams':
-        return <FileCheck2 className="w-5 h-5 text-[var(--dash-amber-text)] shrink-0" />;
+        return <FileCheck2 className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-amber-text)] shrink-0" />;
     }
   };
 
@@ -172,7 +172,7 @@ export const AcademicCalendarWidget: React.FC = React.memo(() => {
       >
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="w-9 h-9 rounded-xl bg-[var(--status-info-bg)] border border-[var(--status-info-border)] flex items-center justify-center text-[var(--accent)] shrink-0">
-            <CalendarDays className="w-5 h-5" />
+            <CalendarDays className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
           </div>
           <div className="min-w-0">
             <h3 className="text-[15px] font-bold text-[var(--text)] truncate">

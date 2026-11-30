@@ -141,11 +141,11 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
               onClick={() => setCurrentPage('login')}
               className="min-h-[36px] flex items-center gap-1.5 text-[13px] font-bold text-[var(--text-2)] hover:text-[var(--text)] bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] px-3 py-1.5 rounded-xl border border-[var(--border)] transition-all cursor-pointer shrink-0"
             >
-              <BackArrow className="w-5 h-5 text-[var(--accent)]" />
+              <BackArrow className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--accent)]" />
               <span>{t('backToLogin')}</span>
             </button>
             <div className="flex items-center gap-1.5 text-[13px] text-[var(--text-2)] min-w-0">
-              <Building2 className="w-5 h-5 text-[var(--accent)] shrink-0" />
+              <Building2 className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--accent)] shrink-0" />
               <span className="font-bold text-[var(--text)] truncate">{language === 'fa' ? instituteName : 'Sample Educational Institute'}</span>
             </div>
           </div>
@@ -224,7 +224,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                   onClick={handleLogout}
                   className="w-full sm:w-auto min-h-[36px] h-9 px-3.5 py-1.5 bg-[var(--status-red-bg)] hover:opacity-90 text-[var(--status-red-text)] border border-[var(--status-red-border)] rounded-xl text-[13px] font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-md hover:scale-105 active:scale-95"
                 >
-                  <LogOut className="w-5 h-5" />
+                  <LogOut className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                   <span>{t('logout')}</span>
                 </button>
               </div>
@@ -279,7 +279,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                 <div className="flex items-center justify-between pb-2.5 mb-2.5 sm:pb-3 sm:mb-3 border-b border-[var(--border)]">
                   <div className="flex items-center gap-2.5">
                     <div className="w-9 h-9 rounded-xl bg-[var(--dash-indigo-bg)] border border-[var(--dash-indigo-border)] flex items-center justify-center text-[var(--dash-indigo-text)]">
-                      <FolderKanban className="w-5 h-5" />
+                      <FolderKanban className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                     </div>
                     <div>
                       <h3 className="text-[15px] font-bold text-[var(--text)]">{t('cartable')}</h3>
@@ -298,7 +298,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-indigo-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-indigo-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <Lock className="w-5 h-5 text-[var(--dash-indigo-text)] group-hover:scale-110 transition-transform" />
+                      <Lock className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-indigo-text)] group-hover:scale-110 transition-transform" />
                       <span>{t('changePassword')}</span>
                     </div>
                     <span className="text-[12px] text-[var(--text-2)] group-hover:text-[var(--dash-indigo-text)]">{t('enterSection')}</span>
@@ -309,7 +309,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-indigo-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-indigo-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <Megaphone className="w-5 h-5 text-[var(--dash-indigo-text)] group-hover:scale-110 transition-transform" />
+                      <Megaphone className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-indigo-text)] group-hover:scale-110 transition-transform" />
                       <span>{t('noticeBoard')}</span>
                     </div>
                     <span className="text-[12px] text-[var(--text-2)] group-hover:text-[var(--dash-indigo-text)]">{t('enterSection')}</span>
@@ -320,7 +320,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-indigo-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-indigo-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <Send className="w-5 h-5 text-[var(--dash-indigo-text)] group-hover:scale-110 transition-transform" />
+                      <Send className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-indigo-text)] group-hover:scale-110 transition-transform" />
                       <span>{t('sendSms')}</span>
                     </div>
                     <span className="text-[12px] text-[var(--text-2)] group-hover:text-[var(--dash-indigo-text)]">{t('enterSection')}</span>
@@ -342,7 +342,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                 <div className="flex items-center justify-between pb-2.5 mb-2.5 sm:pb-3 sm:mb-3 border-b border-[var(--border)]">
                   <div className="flex items-center gap-2.5">
                     <div className="w-9 h-9 rounded-xl bg-[var(--dash-sky-bg)] border border-[var(--dash-sky-border)] flex items-center justify-center text-[var(--dash-sky-text)]">
-                      <BookOpen className="w-5 h-5" />
+                      <BookOpen className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                     </div>
                     <div>
                       <h3 className="text-[15px] font-bold text-[var(--text)]">{t('academic')}</h3>
@@ -361,7 +361,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-sky-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-sky-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <CheckSquare className="w-5 h-5 text-[var(--dash-sky-text)] group-hover:scale-110 transition-transform shrink-0" />
+                      <CheckSquare className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-sky-text)] group-hover:scale-110 transition-transform shrink-0" />
                       <div className="flex flex-col text-start">
                         <span>{t('courseRegistration')}</span>
                         <span className="text-[12px] font-bold text-[var(--dash-sky-text)] mt-0.5">
@@ -377,7 +377,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-sky-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-sky-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <Award className="w-5 h-5 text-[var(--dash-sky-text)] group-hover:scale-110 transition-transform" />
+                      <Award className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-sky-text)] group-hover:scale-110 transition-transform" />
                       <span>{t('reportCard')}</span>
                     </div>
                     <span className="text-[12px] text-[var(--text-2)] group-hover:text-[var(--dash-sky-text)]">{t('viewSection')}</span>
@@ -388,7 +388,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-sky-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-sky-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <Calendar className="w-5 h-5 text-[var(--dash-sky-text)] group-hover:scale-110 transition-transform" />
+                      <Calendar className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-sky-text)] group-hover:scale-110 transition-transform" />
                       <span>{t('weeklySchedule')}</span>
                     </div>
                     <span className="text-[12px] text-[var(--text-2)] group-hover:text-[var(--dash-sky-text)]">{t('viewSection')}</span>
@@ -399,7 +399,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-sky-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-sky-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <FileText className="w-5 h-5 text-[var(--dash-sky-text)] group-hover:scale-110 transition-transform" />
+                      <FileText className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-sky-text)] group-hover:scale-110 transition-transform" />
                       <span>{t('requests')}</span>
                     </div>
                     <span className="text-[12px] text-[var(--text-2)] group-hover:text-[var(--dash-sky-text)]">{t('viewSection')}</span>
@@ -410,7 +410,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-sky-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-sky-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <ShieldCheck className="w-5 h-5 text-[var(--dash-sky-text)] group-hover:scale-110 transition-transform" />
+                      <ShieldCheck className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-sky-text)] group-hover:scale-110 transition-transform" />
                       <span>{t('registrationCertificate')}</span>
                     </div>
                     <span className="text-[12px] text-[var(--text-2)] group-hover:text-[var(--dash-sky-text)]">{t('viewSection')}</span>
@@ -431,7 +431,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                 <div className="flex items-center justify-between pb-2.5 mb-2.5 sm:pb-3 sm:mb-3 border-b border-[var(--border)]">
                   <div className="flex items-center gap-2.5">
                     <div className="w-9 h-9 rounded-xl bg-[var(--dash-emerald-bg)] border border-[var(--dash-emerald-border)] flex items-center justify-center text-[var(--dash-emerald-text)]">
-                      <Wallet className="w-5 h-5" />
+                      <Wallet className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                     </div>
                     <div>
                       <h3 className="text-[15px] font-bold text-[var(--text)]">{t('financial')}</h3>
@@ -450,7 +450,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-emerald-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-emerald-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <CreditCard className="w-5 h-5 text-[var(--dash-emerald-text)] group-hover:scale-110 transition-transform" />
+                      <CreditCard className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-emerald-text)] group-hover:scale-110 transition-transform" />
                       <span>{t('payTuition')}</span>
                     </div>
                     <span className="text-[12px] text-[var(--text-2)] group-hover:text-[var(--dash-emerald-text)]">{t('paySection')}</span>
@@ -461,7 +461,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-emerald-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-emerald-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <Receipt className="w-5 h-5 text-[var(--dash-emerald-text)] group-hover:scale-110 transition-transform" />
+                      <Receipt className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-emerald-text)] group-hover:scale-110 transition-transform" />
                       <span>{t('financialStatement')}</span>
                     </div>
                     <span className="text-[12px] text-[var(--text-2)] group-hover:text-[var(--dash-emerald-text)]">{t('viewSection')}</span>
@@ -472,7 +472,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-emerald-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-emerald-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <History className="w-5 h-5 text-[var(--dash-emerald-text)] group-hover:scale-110 transition-transform" />
+                      <History className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-emerald-text)] group-hover:scale-110 transition-transform" />
                       <span>{t('paymentHistory')}</span>
                     </div>
                     <span className="text-[12px] text-[var(--text-2)] group-hover:text-[var(--dash-emerald-text)]">{t('viewSection')}</span>
@@ -493,7 +493,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                 <div className="flex items-center justify-between pb-2.5 mb-2.5 sm:pb-3 sm:mb-3 border-b border-[var(--border)]">
                   <div className="flex items-center gap-2.5">
                     <div className="w-9 h-9 rounded-xl bg-[var(--dash-amber-bg)] border border-[var(--dash-amber-border)] flex items-center justify-center text-[var(--dash-amber-text)]">
-                      <HeartHandshake className="w-5 h-5" />
+                      <HeartHandshake className="w-[var(--icon-sm)] h-[var(--icon-sm)]" />
                     </div>
                     <div>
                       <h3 className="text-[15px] font-bold text-[var(--text)]">{t('welfare')}</h3>
@@ -512,7 +512,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-amber-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-amber-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <Home className="w-5 h-5 text-[var(--dash-amber-text)] group-hover:scale-110 transition-transform" />
+                      <Home className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-amber-text)] group-hover:scale-110 transition-transform" />
                       <span>{t('dormitory')}</span>
                     </div>
                     <span className="text-[12px] text-[var(--text-2)] group-hover:text-[var(--dash-amber-text)]">{t('enterSection')}</span>
@@ -523,7 +523,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-amber-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-amber-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <Coins className="w-5 h-5 text-[var(--dash-amber-text)] group-hover:scale-110 transition-transform" />
+                      <Coins className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-amber-text)] group-hover:scale-110 transition-transform" />
                       <span>{t('studentLoan')}</span>
                     </div>
                     <span className="text-[12px] text-[var(--text-2)] group-hover:text-[var(--dash-amber-text)]">{t('enterSection')}</span>
@@ -534,7 +534,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-amber-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-amber-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <Contact className="w-5 h-5 text-[var(--dash-amber-text)] group-hover:scale-110 transition-transform" />
+                      <Contact className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-amber-text)] group-hover:scale-110 transition-transform" />
                       <span>{t('studentIdCard')}</span>
                     </div>
                     <span className="text-[12px] text-[var(--text-2)] group-hover:text-[var(--dash-amber-text)]">{t('enterSection')}</span>
@@ -545,7 +545,7 @@ export const StudentDashboardPage: React.FC = React.memo(() => {
                     className="w-full min-h-[38px] px-3 py-2 rounded-xl bg-[var(--surface-item)] hover:bg-[var(--dash-amber-bg-hover)] border border-[var(--border-subtle)] hover:border-[var(--dash-amber-border-hover)] text-[13px] font-semibold text-[var(--text-strong)] hover:text-[var(--text)] flex items-center justify-between transition-all cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
                     <div className="flex items-center gap-2">
-                      <Utensils className="w-5 h-5 text-[var(--dash-amber-text)] group-hover:scale-110 transition-transform" />
+                      <Utensils className="w-[var(--icon-sm)] h-[var(--icon-sm)] text-[var(--dash-amber-text)] group-hover:scale-110 transition-transform" />
                       <span>{t('dining')}</span>
                     </div>
                     <span className="text-[12px] text-[var(--text-2)] group-hover:text-[var(--dash-amber-text)]">{t('enterSection')}</span>

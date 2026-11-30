@@ -23,8 +23,8 @@
     --vvh: 100dvh;
     --vv-top: 0px;
     --mobile-frame-width: 340px;
-    --icon-sm: 18px;
-    --avatar-size: 28px;
+    --icon-sm: 14px;
+    --avatar-size: 20px;
     --text-xs: 12px;
     --text-xs--line-height: 1.45;
     --text-sm: 13px;
@@ -538,11 +538,14 @@ textarea {
   font-size: 16px !important;
 }
 
-@media (max-width: 639px) {
+@media (min-width: 640px) {
   :root {
-    --avatar-size: 26px;
+    --icon-sm: 16px;
+    --avatar-size: 22px;
   }
+}
 
+@media (max-width: 639px) {
   html {
     font-size: 13px;
   }
@@ -568,8 +571,8 @@ textarea {
     min-height: 56px !important;
   }
 
-  /* Touch target minimum 36px on interactive buttons */
-  button:not([role="switch"]):not([class*="absolute"]):not([data-compact-chip]) {
+  /* Touch target minimum 36px on interactive buttons (header buttons stay 34px+) */
+  button:not([role="switch"]):not([class*="absolute"]):not([data-compact-chip]):not(header button) {
     min-height: 36px;
   }
 
@@ -1559,7 +1562,8 @@ html.theme-light body :is(
 }
 
 .mobile-frame-shell {
-  --avatar-size: 26px;
+  --icon-sm: 14px;
+  --avatar-size: 20px;
   overflow-x: hidden;
   overflow-wrap: anywhere;
 }
@@ -1578,8 +1582,8 @@ html.theme-light body :is(
 
 .header-status-dot {
   display: inline-block;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 9999px;
   background-color: #22c55e;
   box-shadow: 0 0 0 2px var(--header-ring);
@@ -1608,7 +1612,7 @@ html.theme-light body :is(
   overflow-wrap: anywhere;
 }
 
-.mobile-frame-shell button:not([role="switch"]):not([data-compact-chip]) {
+.mobile-frame-shell button:not([role="switch"]):not([data-compact-chip]):not(header button) {
   min-height: 36px;
 }
 
